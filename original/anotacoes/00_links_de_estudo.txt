@@ -1,0 +1,39 @@
+NumericalSemigroupsWithGenus
+
+https://docs.gap-system.org/pkg/numericalsgps/doc/chap5.html#X87369D567AA6DBA0
+
+Contributions
+
+https://docs.gap-system.org/pkg/numericalsgps/doc/chapC.html#X8516272A7ACC7C02
+
+material didático
+
+https://www.gap-system.org/Doc/Teaching/teaching.html
+https://www.ugr.es/~pedro/gap/primeros-pasos.pdf
+
+________________________________________________________________
+
+Mais links para estudo:
+Biblioteca semigrupos numéricos:
+https://pedritomelenas.github.io/SSC-Semigroups/Live/gap-numericalsgps-thebelab.html
+
+listar geradores de um Semigrupo genero(g):
+https://docs.gap-system.org/pkg/numericalsgps/doc/chap5.html#X7D6635CB7D041A54
+
+Escrever Funções no GAP:
+https://docs.gap-system.org/doc/tut/chap4_mj.html#X86FA580F8055B274
+
+Semigrupos aleatórios e outras funções:
+https://docs.gap-system.org/pkg/numericalsgps/doc/chapB.html#X7DB89F2078A6095F
+
+Criar arquivos com o gap :
+https://docs.gap-system.org/doc/ref/chap9.html#X8545E03E7D651456
+
+Documentação completa do GAP:
+https://docs.gap-system.org/doc/ref/chap0_mj.html
+Github do gap: https://github.com/gap-system/gap/
+
+Funções mais complexas:
+https://docs.gap-system.org/doc/ref/chap24.html#X801E1B5D7EC8DDD3
+
+Algumas tentativas de códigos
