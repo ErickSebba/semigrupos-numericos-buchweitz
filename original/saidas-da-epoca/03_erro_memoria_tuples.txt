@@ -1,0 +1,14 @@
+O GAP ARREGOU : 
+
+
+Error, reached the pre-set memory limit
+(change it with the -o command line option) in
+
+ tup[i] := l; at /opt/gap-4.14.0/lib/combinat.gi:962 called from
+TuplesK( set, k - 1, tup, i + 1 ) at /opt/gap-4.14.0/lib/combinat.gi:963 called from
+TuplesK( set, k - 1, tup, i + 1 ) at /opt/gap-4.14.0/lib/combinat.gi:963 called from
+TuplesK( set, k - 1, tup, i + 1 ) at /opt/gap-4.14.0/lib/combinat.gi:963 called from
+TuplesK( set, k - 1, tup, i + 1 ) at /opt/gap-4.14.0/lib/combinat.gi:963 called from
+TuplesK( set, k - 1, tup, i + 1 ) at /opt/gap-4.14.0/lib/combinat.gi:963 called from
+... at *stdin*:157
+you can 'return;'
