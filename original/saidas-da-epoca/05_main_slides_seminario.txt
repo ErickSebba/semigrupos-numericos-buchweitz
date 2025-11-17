@@ -1,0 +1,21 @@
+gap> LoadPackage("numericalsgps");
+----------------------------------------------------------------
+Loading  NumericalSgps 1.4.0
+For help, type: ?NumericalSgps:
+To gain profit from other packages, please refer to chapter
+'External Packages' in the manual, or type: ?NumSgpsUse
+----------------------------------------------------------------
+true
+[... definições de funcAuxiliar, filtroDaMultiplicidade, somaDosElementos, buchweitz e main omitidas ...]
+gap> main(16,3,13);
+[ [  ], [ [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 19, 20, 23, 25 ] ],
+  [ [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 19, 21, 24, 25 ] ] ]
+gap> LoadPackage("numericalsgps");
+true
+gap> main(14,4,13);
+[ [  ] ]
+gap> main(14,5,13);
+[ [  ] ]
+gap> main(15,4,13);
+[ [  ] ]
+gap>
