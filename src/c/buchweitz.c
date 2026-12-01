@@ -47,6 +47,9 @@
 #ifdef _OPENMP
 #include <omp.h>
 #endif
+#ifdef _WIN32
+#include <windows.h>   /* SetThreadExecutionState: não deixar o Windows suspender */
+#endif
 
 #define GMAX 80               /* gênero máximo suportado pela árvore          */
 #define CMAX (2 * GMAX + 2)   /* condutor <= 2g                                */
@@ -286,6 +289,10 @@ static int modo_arvore(int G, int N, int threads, const char *arq) {
         return 2;
     }
     G_alvo = G; N_alvo = N;
+#ifdef _WIN32
+    /* corridas longas (horas): pede ao Windows para não suspender enquanto o programa roda */
+    SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED);
+#endif
     if (arq) { fviol = fopen(arq, "w"); if (!fviol) { perror(arq); return 2; } }
 #ifdef _OPENMP
     if (threads > 0) omp_set_num_threads(threads);

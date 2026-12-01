@@ -4,12 +4,12 @@ Formato ABNT (NBR 6023). Os dados de artigos com DOI foram conferidos na Crossre
 
 ## Trabalhos da IC (Erick G. B. Sebba, Téo M. P. da Silva e o orientador)
 
-- SEBBA, E. G. B.; ALMEIDA FILHO, G. B.; SILVA, T. M. P. O uso de programação no estudo de semigrupos de Weierstrass. Resumo submetido ao **XLIII Congresso Nacional de Matemática Aplicada e Computacional (CNMAC 2024)**, Porto de Galinhas (PE), 16–20 set. 2024. Proceeding Series of the Brazilian Society of Computational and Applied Mathematics, 2024.
-- SILVA, T. M. P.; BRITO, G.; SEBBA, E. G. B. O uso de programação no estudo de semigrupos numéricos. Resumo submetido ao **XLIII Congresso Nacional de Matemática Aplicada e Computacional (CNMAC 2024)**, Porto de Galinhas (PE), 16–20 set. 2024. Proceeding Series of the Brazilian Society of Computational and Applied Mathematics, 2024.
+- SEBBA, E. G. B.; ALMEIDA FILHO, G. B.; SILVA, T. M. P. O uso de programação no estudo de semigrupos de Weierstrass. Resumo **aceito, não publicado**, no **XLIII Congresso Nacional de Matemática Aplicada e Computacional (CNMAC 2024)**, Porto de Galinhas (PE), 16–20 set. 2024.
+- SILVA, T. M. P.; BRITO, G.; SEBBA, E. G. B. O uso de programação no estudo de semigrupos numéricos. Resumo **aceito, não publicado**, no **XLIII Congresso Nacional de Matemática Aplicada e Computacional (CNMAC 2024)**, Porto de Galinhas (PE), 16–20 set. 2024.
 - SEBBA, E. G. B.; ALMEIDA FILHO, G. B. Estudo da condição de Buchweitz via programação. Apresentação no **33º Seminário de Iniciação Científica e Tecnológica da UFMT**, 17 nov. 2025.
 - SEBBA, E. G. B. **O estudo da condição de Buchweitz via programação**. Relatório final (Programa Institucional de Voluntariado em Iniciação Científica — VIC), projeto "Curvas algébricas e semigrupos numéricos", orientador Prof. Gilberto Brito de Almeida Filho. Várzea Grande: UFMT, 2025.
 
-> Edição, local e datas do CNMAC 2024: SBMAC e Folha de Pernambuco (set. 2024). O volume dos Proceedings onde os resumos saíram não foi conferido.
+> Os dois resumos foram aceitos no CNMAC 2024, mas **não foram publicados** (informação do autor). Edição, local e datas do evento: SBMAC e Folha de Pernambuco (set. 2024). Eles aparecem aqui como registro do trabalho e como referência teórica do projeto, e não como publicação.
 
 ## Trabalhos do orientador
 
