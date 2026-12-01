@@ -8,6 +8,7 @@
 #############################################################################
 
 LoadPackage("numericalsgps", false);;
+SizeScreen([4096, 45]);;   # sem quebras de linha artificiais do GAP
 Read("src/gap/buchweitz.g");
 Read("src/gap/saltos.g");
 Read("src/gap/ponte_c.g");

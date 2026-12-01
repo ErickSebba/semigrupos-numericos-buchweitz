@@ -1,4 +1,4 @@
-# Testes — 2026-12-01 16:43:53 -0400
+# Testes — 2026-12-01 18:46:41 -0400
 == 1. Compilação do C
   ok    gcc (gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0)
 == 2. Testes do C
@@ -10,4 +10,6 @@
   ok    maior salto, g=19 (Tabela 3 de Almeida Filho e Bernardini)
 == 3. Testes do GAP (tests/buchweitz.tst)
   ok    Test(buchweitz.tst) — detalhes em logs/testes/gap_test.log
+== 4. Menu interativo (menu.bat --teste, respostas em experimentos/menu/respostas_teste.txt)
+  ok    menu: 10 consultas respondidas, entradas inválidas recusadas, 10 logs gravados
 == Resultado: 0 falha(s)

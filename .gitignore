@@ -5,3 +5,7 @@ material-original/
 bin/
 *.exe
 *.o
+
+# Logs gerados pelo menu (menu.bat) na máquina de quem usa
+logs/menu/
+logs/testes/menu/

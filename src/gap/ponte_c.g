@@ -49,6 +49,23 @@ ConjuntoDeBuchweitzEmC := function(gapsets, N)
     return res;
 end;
 
+# ArvoreExataEmC(G [, threads])
+#   Como ArvoreBuchweitzEmC, mas exata (todos os n >= 2; modo "exato" do C).
+#   Devolve rec(genero, ng, falhamN2, falhamAte, maiorN, porN) por gênero.
+ArvoreExataEmC := function(arg)
+    local G, th, saida, tab, l, v;
+    G := arg[1];
+    if Length(arg) >= 2 then th := arg[2]; else th := 0; fi;
+    saida := Filtered(_RodaBuchweitzExe(["exato", String(G), String(th)], ""), c -> c <> '\r');
+    tab := [];
+    for l in Filtered(SplitString(saida, "\n"), x -> x <> "" and x[1] <> '#') do
+        v := List(Filtered(SplitString(l, " "), x -> x <> ""), Int);
+        Add(tab, rec(genero := v[1], ng := v[2], falhamN2 := v[3], falhamAte := v[4],
+                     maiorN := v[5], porN := Concatenation([0], v{[9..Length(v)]})));
+    od;
+    return tab;
+end;
+
 # ArvoreBuchweitzEmC(G, N [, threads])
 #   Percorre em C todos os semigrupos até o gênero G e devolve uma lista de
 #   registros, um por gênero:

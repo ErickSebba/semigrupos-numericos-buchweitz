@@ -13,7 +13,7 @@ O repositório guarda o código da época **como ele era**, a reprodução desse
 - [tabela de resultados](docs/resultados.md)
 - [figuras](resultados/figuras/)
 
-**Para ver funcionando no Windows, sem programar:** instale o GAP e dê dois cliques em `rodar_exemplos.bat`. O passo a passo está em [docs/como-rodar.md](docs/como-rodar.md).
+**Para ver funcionando no Windows, sem programar:** instale o GAP e dê dois cliques em `rodar_exemplos.bat` (demonstração guiada) ou em `menu.bat` (menu para testar os próprios exemplos, com os resultados gravados em `logsmenu`). O passo a passo está em [docs/como-rodar.md](docs/como-rodar.md).
 
 *Summary in English: [README.en.md](README.en.md).*
 
@@ -131,7 +131,8 @@ Para reproduzir um experimento com log, use `scripts/rodar_gap.sh` ou `scripts/r
 | Pasta | Conteúdo |
 |---|---|
 | `rodar_exemplos.bat` | demonstração guiada no Windows (dois cliques) |
-| `exemplos/` | o arquivo da demonstração |
+| `menu.bat` | menu interativo no Windows: escolher a função, digitar os valores, gravar o log |
+| `exemplos/` | os arquivos da demonstração e do menu |
 | `original/` | código da época, sem correções, e as saídas guardadas |
 | `src/gap/`, `src/c/` | versão corrigida em GAP e em C |
 | `tests/` | testes |

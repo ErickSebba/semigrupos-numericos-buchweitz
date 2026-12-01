@@ -1,15 +1,15 @@
 # Log de execução
-comando:        scripts/rodar_gap.sh logs/testes/gap_test.log 1800 src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g /tmp/tmp.Rl581LY38C.g
+comando:        scripts/rodar_gap.sh logs/testes/gap_test.log 1800 src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g /tmp/tmp.WcndvYcnC8.g
 executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
-data/hora:      2026-12-01 16:43:56 -0400
+data/hora:      2026-12-01 18:46:44 -0400
 maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
 versao NumericalSgps 1.4.0
 limite de memoria (-o) 2g
 tempo limite:   1800s
 situacao:       terminou normalmente
 codigo saida:   0
-tempo parede:   3.91s (inclui ~3s de inicialização do GAP)
-arquivos:       src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g /tmp/tmp.Rl581LY38C.g
+tempo parede:   6.50s (inclui ~3s de inicialização do GAP)
+arquivos:       src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g /tmp/tmp.WcndvYcnC8.g
 
 ================ ENTRADA ================
 Print("#versao GAP ", GAPInfo.Version, "\n");;
@@ -101,6 +101,39 @@ ConjuntoDeBuchweitz := function(gaps, N)
     fi;
     card := CardinalidadesDasSomas(gaps, N);
     return Filtered([2..N], n -> card[n] > (2*n - 1) * (g - 1));
+end;
+
+# ---------------------------------------------------------------------------
+# ConjuntoDeBuchweitzExato(gaps)
+#   Retorna Buch(S) INTEIRO (todos os n >= 2), não só até um N.
+#   Para m >= 3 e g >= 3 usa o Teorema 1 de Granville e Walker (2021) aplicado a
+#   A = L - 1: para n >= n0 = F - g + 1, #nL é afim em n, e
+#   beta(n) = #nL - (2n-1)(g-1) é uma reta de inclinação F - 2g + 1 <= 0.
+#   Basta calcular até n0 + 1 e seguir a reta (docs/extras/D-verificacao-exata.md).
+#   Para m = 2, Buch(S) = [] (Eliahou et al. 2023); para g <= 2 não há violação.
+# ---------------------------------------------------------------------------
+ConjuntoDeBuchweitzExato := function(gaps)
+    local g, F, m, n0, Nl, card, ns, s, beta, c, nend;
+    g := Length(gaps);
+    if g <= 2 then return ConjuntoDeBuchweitz(gaps, 10); fi;
+    F := Maximum(gaps);
+    m := First([1..F + 1], x -> not x in gaps);
+    if m = 2 then return []; fi;
+    n0 := F - g + 1;
+    Nl := Maximum(3, n0 + 1);
+    card := CardinalidadesDasSomas(gaps, Nl);
+    ns := Filtered([2..Nl], n -> card[n] > (2*n - 1) * (g - 1));
+    s := F - 2*g + 1;
+    beta := card[Nl] - (2*Nl - 1) * (g - 1);
+    if beta >= 1 then
+        if s >= 0 then
+            Error("inclinação >= 0 com violação: contradiz Eliahou et al. (Teo. 3.3)");
+        fi;
+        c := beta - s * Nl;                 # beta(n) = s*n + c para n >= n0
+        nend := QuoInt(c - 1, -s);          # maior n com s*n + c >= 1
+        Append(ns, [Nl + 1 .. nend]);
+    fi;
+    return ns;
 end;
 
 # ---------------------------------------------------------------------------
@@ -265,6 +298,23 @@ ConjuntoDeBuchweitzEmC := function(gapsets, N)
     return res;
 end;
 
+# ArvoreExataEmC(G [, threads])
+#   Como ArvoreBuchweitzEmC, mas exata (todos os n >= 2; modo "exato" do C).
+#   Devolve rec(genero, ng, falhamN2, falhamAte, maiorN, porN) por gênero.
+ArvoreExataEmC := function(arg)
+    local G, th, saida, tab, l, v;
+    G := arg[1];
+    if Length(arg) >= 2 then th := arg[2]; else th := 0; fi;
+    saida := Filtered(_RodaBuchweitzExe(["exato", String(G), String(th)], ""), c -> c <> '\r');
+    tab := [];
+    for l in Filtered(SplitString(saida, "\n"), x -> x <> "" and x[1] <> '#') do
+        v := List(Filtered(SplitString(l, " "), x -> x <> ""), Int);
+        Add(tab, rec(genero := v[1], ng := v[2], falhamN2 := v[3], falhamAte := v[4],
+                     maiorN := v[5], porN := Concatenation([0], v{[9..Length(v)]})));
+    od;
+    return tab;
+end;
+
 # ArvoreBuchweitzEmC(G, N [, threads])
 #   Percorre em C todos os semigrupos até o gênero G e devolve uma lista de
 #   registros, um por gênero:
@@ -295,6 +345,7 @@ function( gaps, N ) ... end
 function( gaps, n ) ... end
 function( gaps, n ) ... end
 function( gaps, N ) ... end
+function( gaps ) ... end
 function( S, N ) ... end
 function( arg... ) ... end
 function( g, N, m ) ... end
@@ -304,5 +355,6 @@ function( kj, g ) ... end
 function( g ) ... end
 function( args, entrada ) ... end
 function( gapsets, N ) ... end
+function( arg... ) ... end
 function( arg... ) ... end
 #RESULTADO_TESTE true

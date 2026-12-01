@@ -50,6 +50,13 @@ gap> CardinalidadesDasSomas(L19, 3);
 gap> ConjuntoDeBuchweitz(L19, 10);
 [ 3 ]
 
+# versão exata (todos os n; Granville-Walker), docs/extras/D-verificacao-exata.md
+gap> [ConjuntoDeBuchweitzExato(L), ConjuntoDeBuchweitzExato(L19), ConjuntoDeBuchweitzExato(Gaps(NumericalSemigroup(3,7)))];
+[ [ 2 ], [ 3 ], [  ] ]
+gap> ForAll([3..12], g -> ForAll(List(NumericalSemigroupsWithGenus(g), Gaps),
+>      G -> ConjuntoDeBuchweitzExato(G) = ConjuntoDeBuchweitz(G, 30)));
+true
+
 # [KY/Komeda] gênero 16: 4806 semigrupos, 2 violam com n = 2
 gap> r := VarreduraBuchweitz(16, 3);;
 gap> [r.total, r.falhamN2];
@@ -100,4 +107,7 @@ gap> List(tab{[17..26]}, x -> x.ng);
 gap> List(tab{[17..26]}, x -> x.falhamN2);
 [ 2, 6, 15, 31, 67, 145, 293, 542, 1053, 1944 ]
 gap> ForAll([0..12], g -> tab[g+1].ng = Length(NumericalSemigroupsWithGenus(g)));
+true
+gap> ex := ArvoreExataEmC(25);;
+gap> List(ex{[17..26]}, x -> x.falhamAte) = List(ArvoreBuchweitzEmC(25, 10){[17..26]}, x -> x.falhamAte);
 true

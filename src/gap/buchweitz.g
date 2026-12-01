@@ -85,6 +85,39 @@ ConjuntoDeBuchweitz := function(gaps, N)
 end;
 
 # ---------------------------------------------------------------------------
+# ConjuntoDeBuchweitzExato(gaps)
+#   Retorna Buch(S) INTEIRO (todos os n >= 2), não só até um N.
+#   Para m >= 3 e g >= 3 usa o Teorema 1 de Granville e Walker (2021) aplicado a
+#   A = L - 1: para n >= n0 = F - g + 1, #nL é afim em n, e
+#   beta(n) = #nL - (2n-1)(g-1) é uma reta de inclinação F - 2g + 1 <= 0.
+#   Basta calcular até n0 + 1 e seguir a reta (docs/extras/D-verificacao-exata.md).
+#   Para m = 2, Buch(S) = [] (Eliahou et al. 2023); para g <= 2 não há violação.
+# ---------------------------------------------------------------------------
+ConjuntoDeBuchweitzExato := function(gaps)
+    local g, F, m, n0, Nl, card, ns, s, beta, c, nend;
+    g := Length(gaps);
+    if g <= 2 then return ConjuntoDeBuchweitz(gaps, 10); fi;
+    F := Maximum(gaps);
+    m := First([1..F + 1], x -> not x in gaps);
+    if m = 2 then return []; fi;
+    n0 := F - g + 1;
+    Nl := Maximum(3, n0 + 1);
+    card := CardinalidadesDasSomas(gaps, Nl);
+    ns := Filtered([2..Nl], n -> card[n] > (2*n - 1) * (g - 1));
+    s := F - 2*g + 1;
+    beta := card[Nl] - (2*Nl - 1) * (g - 1);
+    if beta >= 1 then
+        if s >= 0 then
+            Error("inclinação >= 0 com violação: contradiz Eliahou et al. (Teo. 3.3)");
+        fi;
+        c := beta - s * Nl;                 # beta(n) = s*n + c para n >= n0
+        nend := QuoInt(c - 1, -s);          # maior n com s*n + c >= 1
+        Append(ns, [Nl + 1 .. nend]);
+    fi;
+    return ns;
+end;
+
+# ---------------------------------------------------------------------------
 # ViolaBuchweitz(S, N)  —  true se o semigrupo S viola a condição para algum
 # n em [2..N]. Aceita o semigrupo ou a lista de lacunas.
 # ---------------------------------------------------------------------------

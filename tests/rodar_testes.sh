@@ -64,6 +64,19 @@ else
   erro "Test(buchweitz.tst) — diferenças:"; sed '1,/^================ SAÍDA/d' logs/testes/gap_test.log | grep -v '^function' | head -60
 fi
 
+echo "== 4. Menu interativo (menu.bat --teste, respostas em experimentos/menu/respostas_teste.txt)"
+rm -rf logs/testes/menu
+SAIDA_MENU="$(cmd //c "$(cygpath -w "$RAIZ/menu.bat")" --teste "$(cygpath -w "$RAIZ/experimentos/menu/respostas_teste.txt")" 2>&1 | tr -d '\r')"
+nlogs="$(ls logs/testes/menu 2>/dev/null | wc -l)"
+if echo "$SAIDA_MENU" | grep -q "viola em n = \[ 2 \]" && echo "$SAIDA_MENU" | grep -q "conjunto de Buchweitz (exato): \[ 3 \]" \
+   && echo "$SAIDA_MENU" | grep -q "violam a condição (verificação exata, todos os n): 2" \
+   && ! echo "$SAIDA_MENU" | grep -qi "error\|warning" && [ "$nlogs" = "10" ]; then
+  ok "menu: 10 consultas respondidas, entradas inválidas recusadas, $nlogs logs gravados"
+else
+  erro "menu interativo ($nlogs logs)"; echo "$SAIDA_MENU" | grep -i "error\|warning" | head -5
+fi
+rm -rf logs/testes/menu
+
 echo "== Resultado: $falhas falha(s)"
 exit $falhas
 } 2>&1 | tee "$LOG"

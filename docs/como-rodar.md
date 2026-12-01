@@ -46,6 +46,31 @@ Vai aparecer uma pasta `semigrupos-numericos-buchweitz-main`.
    - `ConjuntoDeBuchweitz` devolve os valores de n entre 2 e 10 em que a condição falha. `[ ]` quer dizer que não falha em nenhum deles.
    - **Para sair**, digite `quit;` e aperte Enter, ou feche a janela.
 
+## Passo 3B. Testar por conta própria com o menu
+
+Para escolher os próprios exemplos sem escrever comandos do GAP, dê **dois cliques em `menu.bat`**. Abre uma janela com estas opções:
+
+```
+  1  Ver um semigrupo (lacunas, gênero, multiplicidade, Frobenius)
+  2  Testar a condição de Buchweitz em um semigrupo
+  3  Testar todos os semigrupos de um gênero (GAP)
+  4  Contar violadores por gênero até G (programa em C)
+  5  Maior salto entre lacunas (trabalho com o Téo)
+  6  Família que viola só em n = 3 (extra C)
+  7  Comparar com o código original da IC
+  8  Escolher a pasta dos logs
+  0  Sair
+```
+
+Como usar:
+- **Escolher uma opção:** digite o número e aperte Enter.
+- **Responder as perguntas:** cada pergunta mostra um valor sugerido entre colchetes, por exemplo `gênero g [16]:`. Aperte Enter para aceitar a sugestão ou digite outro valor.
+- **Informar um semigrupo:** digite os **geradores** separados por espaço (`4 5 6`) ou as **lacunas** começando com `l` (`l 1 2 3 7`).
+- **Entradas inválidas:** se o valor não servir, como geradores com mdc maior que 1 ou lacunas que não formam um semigrupo, o menu explica o problema e pergunta de novo.
+- **Resultados gravados:** cada resultado é gravado num arquivo de texto em `logs\menu\`, dentro da pasta do projeto, com data e hora no nome. A opção 8 escolhe outra pasta ou desliga a gravação.
+- **Opção 2:** usa a verificação **exata**, que vale para todo n e não só até a tabela mostrada.
+- **Opções lentas:** as opções 4 e 7 avisam o tempo esperado antes de começar.
+
 ## Passo 4 (opcional). Programa em C, para gêneros maiores
 
 A demonstração usa o programa em C no passo 6. Sem ele, os passos 1 a 5 funcionam normalmente.
