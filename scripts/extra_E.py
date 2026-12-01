@@ -43,9 +43,17 @@ df["F_g"] = df.F / df.g
 df["acima_g"] = df.lacunas_acima_m / df.g
 df["kappa_g"] = df.kappa / df.g
 df["e_g"] = df.e / df.g
+FASE = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 FEAT = ["m_g", "F_g", "acima_g", "kappa_g", "e_g", "q"]
 NOMES = {"m_g": "m/g", "F_g": "F/g", "acima_g": "(lacunas > m)/g", "kappa_g": "κ/g",
          "e_g": "e/g", "q": "profundidade q"}
+if FASE >= 2:   # fase 2: partição canônica (Almeida Filho e Bernardini 2022) e tipo
+    df["c1_g"] = df.camada1 / df.g
+    df["c2_g"] = df.camada2 / df.g
+    df["c3_g"] = df.camada3_ou_mais / df.g
+    df["t_g"] = df.tipo / df.g
+    FEAT += ["c1_g", "c2_g", "c3_g", "t_g"]
+    NOMES.update({"c1_g": "#G₁/g", "c2_g": "#G₂/g", "c3_g": "#(G₃ ∪ …)/g", "t_g": "tipo t/g"})
 tr, te = df[df.g <= G_TREINO], df[df.g > G_TREINO]
 
 
@@ -67,7 +75,8 @@ p(f"- Semigrupos com 16 ≤ g ≤ 32 nos dados: {mil(len(df))}, dos quais {mil(d
 p(f"- Treino: g ≤ {G_TREINO} ({mil(len(tr))} linhas); teste: g = {G_TREINO + 1}…32 ({mil(len(te))} linhas).")
 p("- Os modelos são treinados na amostra como ela está. Nas métricas, cada não violador conta ×100, "
   "para refletir a população real, em que só ≈1% viola.\n")
-p("Características da fase 1, divididas por g para comparar gêneros diferentes: "
+p(f"Características da fase {FASE}, divididas por g para comparar gêneros diferentes "
+  "(G_i = lacunas em ]im, (i+1)m[, a partição canônica usada por Almeida Filho e Bernardini): "
   + ", ".join(NOMES[f] for f in FEAT) + ".\n")
 
 # ---------------- Q1 + Q3: árvores rasas

@@ -6,7 +6,7 @@ Gerado por `scripts/extra_E.py` a partir de `experimentos/extras/E/dados_g32.csv
 - Treino: g ≤ 28 (78.923 linhas); teste: g = 29…32 (575.111 linhas).
 - Os modelos são treinados na amostra como ela está. Nas métricas, cada não violador conta ×100, para refletir a população real, em que só ≈1% viola.
 
-Características da fase 1, divididas por g para comparar gêneros diferentes: m/g, F/g, (lacunas > m)/g, κ/g, e/g, profundidade q.
+Características da fase 1, divididas por g para comparar gêneros diferentes (G_i = lacunas em ]im, (i+1)m[, a partição canônica usada por Almeida Filho e Bernardini): m/g, F/g, (lacunas > m)/g, κ/g, e/g, profundidade q.
 
 ## 1. Q1 e Q3: uma regra curta separa quem viola? Ela vale fora do treino?
 
@@ -88,8 +88,8 @@ São 1.513 semigrupos com g ≤ 32. O padrão de cada um é o par (n violados; l
 | 3 4 | (-8, -3, -2, -1) | 6 | 27–32 | 24–29 |
 | 3 | (-9, -8, -4, -2) | 6 | 26–31 | 23–28 |
 | 3 | (-8, -7, -6, -1) | 6 | 25–30 | 22–27 |
-| 3 4 | (-7, -6, -2, -1) | 6 | 25–30 | 22–27 |
 | 3 | (-8, -7, -4, -1) | 6 | 25–30 | 22–27 |
+| 3 4 | (-7, -6, -2, -1) | 6 | 25–30 | 22–27 |
 | 3 | (-10, -9, -5, -2) | 5 | 28–32 | 25–29 |
 | 3 | (-10, -9, -4, -2) | 5 | 28–32 | 25–29 |
 

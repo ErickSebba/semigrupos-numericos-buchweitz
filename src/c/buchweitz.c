@@ -248,9 +248,21 @@ static void registra_dados(const Sgp *S, const int *gaps, int g) {
             if (!(a <= S->F && S->lac[a]) && !((s - a) <= S->F && S->lac[s - a])) min = 0;
         e += min;
     }
+    /* características (fase 2): partição canônica G_i = L ∩ ]im, (i+1)m[ (Almeida Filho e
+       Bernardini 2022) e tipo t = número de pseudo-Frobenius (x lacuna com x + s em S para
+       todo s em S \ {0}; basta testar s em S ∩ [m, F - x]) */
+    int c1 = 0, c2 = 0, c3 = 0, t = 0;
+    for (int i = 0; i < g; i++) {
+        int camada = gaps[i] / S->m;          /* gaps[i] em ]camada*m, (camada+1)*m[ */
+        if (camada == 1) c1++; else if (camada == 2) c2++; else if (camada >= 3) c3++;
+        int x = gaps[i], pf = 1;
+        for (int s = S->m; s <= S->F - x && pf; s++)
+            if (!S->lac[s] && S->lac[x + s]) pf = 0;
+        t += pf;
+    }
     char linha[2048]; int p = 0;
-    p += snprintf(linha + p, sizeof linha - p, "%d,%d,%d,%d,%d,%d,%d,%d,%d,%llu,%d,%d,%d,%d,\"",
-                  g, S->m, S->F, c, q, acima, S->k, e, (2 * S->m > S->F),
+    p += snprintf(linha + p, sizeof linha - p, "%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%llu,%d,%d,%d,%d,\"",
+                  g, S->m, S->F, c, q, acima, S->k, e, (2 * S->m > S->F), c1, c2, c3, t,
                   (unsigned long long)h, v ? 1 : 0, (v & 4ULL) ? 1 : 0, (v && !(v & 4ULL)) ? 1 : 0, maxn);
     for (int n = 2; n <= 63; n++) if (v >> n & 1ULL) p += snprintf(linha + p, sizeof linha - p, "%s%d", (p && linha[p-1] != '"') ? " " : "", n);
     p += snprintf(linha + p, sizeof linha - p, "\",\"");
@@ -513,7 +525,7 @@ int main(int argc, char **argv) {
         if (getenv("BUCH_AMOSTRA")) taxa_amostra = atof(getenv("BUCH_AMOSTRA"));
         fdados = fopen(argv[3], "w");
         if (!fdados) { perror(argv[3]); return 2; }
-        fprintf(fdados, "g,m,F,c,q,lacunas_acima_m,kappa,e,F_menor_2m,hash,viola,viola_n2,so_n3_ou_mais,maior_n,ns,acima_m\n");
+        fprintf(fdados, "g,m,F,c,q,lacunas_acima_m,kappa,e,F_menor_2m,camada1,camada2,camada3_ou_mais,tipo,hash,viola,viola_n2,so_n3_ou_mais,maior_n,ns,acima_m\n");
         int r = modo_arvore(G, 2, argc >= 5 ? atoi(argv[4]) : 0, NULL);
         fclose(fdados);
         return r;

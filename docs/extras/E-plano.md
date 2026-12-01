@@ -1,6 +1,6 @@
 # Extra E: plano para buscar padrões com aprendizado de máquina clássico
 
-> **Status (1/12/2026): fase 1 feita**, com Q1 + Q3 + Q4 + Q5, dados até g = 32, Python em `.venv` criado pelo `uv` e só as características baratas. Resultados em [`E-padroes.md`](E-padroes.md) e log em `logs/extras/E_fase1.log`. **Fase 2:** conferir em C, até g = 44/45, as famílias candidatas e o padrão da profundidade. A tabela por profundidade sai da corrida do extra F (`experimentos/extras/rodar_F.bat`).
+> **Status (1/12/2026):** fase 1 feita, fase 2 em andamento. As características da partição canônica e o tipo estão em [`E-padroes-fase2.md`](E-padroes-fase2.md) e melhoram pouco: o F1 no teste sobe de 0,097 para 0,124. As famílias estão em [`E-familias.md`](E-familias.md). **Fase 1 feita**, com Q1 + Q3 + Q4 + Q5, dados até g = 32, Python em `.venv` criado pelo `uv` e só as características baratas. Resultados em [`E-padroes.md`](E-padroes.md) e log em `logs/extras/E_fase1.log`. **Fase 2:** conferir em C, até g = 44/45, as famílias candidatas e o padrão da profundidade. A tabela por profundidade sai da corrida do extra F (`experimentos/extras/rodar_F.bat`).
 
 ## Objetivo
 
