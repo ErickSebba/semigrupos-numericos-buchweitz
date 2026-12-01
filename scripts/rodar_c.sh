@@ -6,7 +6,7 @@ set -u
 LOG="$1"; LIMITE="$2"; shift 2
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 EXE="$RAIZ/bin/buchweitz.exe"
-GCC="${GCC:-/c/Users/erick/AppData/Local/Programs/winlibs-gcc-16.2.0/mingw64/bin/gcc.exe}"
+GCC="${GCC:-$(command -v gcc 2>/dev/null || ls -d "$(cygpath -u "${LOCALAPPDATA:-}" 2>/dev/null)"/Programs/winlibs-*/mingw64/bin/gcc.exe 2>/dev/null | head -1)}"
 mkdir -p "$(dirname "$LOG")"
 SAIDA="$(mktemp)"
 INICIO_ISO="$(date '+%Y-%m-%d %H:%M:%S %z')"

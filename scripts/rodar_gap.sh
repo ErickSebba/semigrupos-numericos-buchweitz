@@ -17,7 +17,7 @@ MEM=""
 if [ "${1:-}" = "-o" ]; then MEM="$2"; shift 2; fi
 [ $# -ge 1 ] || { echo "uso: $0 <log> <tempo_limite_s> [-o mem] <arquivo.g>..."; exit 2; }
 
-GAP_ROOT_WIN="${GAP_ROOT_WIN:-C:/Program Files/GAP-4.16.1}"
+GAP_ROOT_WIN="${GAP_ROOT_WIN:-$(ls -d "C:/Program Files"/GAP-* 2>/dev/null | sort -V | tail -1)}"
 RT="$(cygpath -u "$GAP_ROOT_WIN")/runtime"
 GAPVER_DIR="$(ls -d "$RT"/opt/gap-* | head -1)"; GAPVER_DIR="${GAPVER_DIR##*/}"
 GAP_EXE="$GAP_ROOT_WIN/runtime/opt/$GAPVER_DIR/gap.exe"

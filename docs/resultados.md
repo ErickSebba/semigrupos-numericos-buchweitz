@@ -3,7 +3,7 @@
 Gerado a partir de `logs/fase4/22_genero_alto/G44_N10_t16.log`, com `bin/buchweitz.exe arvore 44 10 16`, em 51 min, 16 threads, Ryzen 7 5700G.
 
 Colunas:
-- **n_g**: semigrupos de gênero g. Idêntico à OEIS A007323 para todo g ≤ 44 (`dados/referencias.md`).
+- **n_g**: semigrupos de gênero g. Idêntico à OEIS A007323 para todo g ≤ 44 (`resultados/referencias.md`).
 - **NB₂**: violam com n = 2. Idêntico à tabela de Komeda (via Kaplan e Ye) para g = 16…25.
 - **viola algum n ≤ 10**: violam para pelo menos um n em [2, 10].
 - **só em n ≥ 3**: violam, mas **não** em n = 2 (diferença das duas colunas anteriores).
@@ -47,4 +47,4 @@ Para g ≤ 15 nenhum semigrupo viola (n ≤ 10).
 
 **Cuidado:** a partir de g = 41 já há violações em n = 10, o maior n testado. Por isso, para g ≥ 41, a coluna "viola algum n ≤ 10" é só um limite inferior do número de semigrupos que violam a condição para algum n. Ver `docs/em-aberto.md`.
 
-Os semigrupos que violam **sem** violar em n = 2, até g = 40, estão em `dados/violadores_sem_n2_G40_N10.txt`, uma linha por semigrupo: `g m | lacunas | n violados`.
+Os semigrupos que violam **sem** violar em n = 2, até g = 40, estão em `resultados/violadores_sem_n2_G40_N10.txt`, uma linha por semigrupo: `g m | lacunas | n violados`.

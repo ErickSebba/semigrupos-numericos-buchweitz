@@ -5,7 +5,7 @@
 ##  resultados); o C faz a parte pesada sem guardar os semigrupos na memória.
 ##
 ##  Antes de ler este arquivo, defina o caminho do executável, por exemplo:
-##    BUCHWEITZ_EXE := "/cygdrive/c/Users/erick/Projetos/semigrupos-numericos-buchweitz/bin/buchweitz.exe";
+##    BUCHWEITZ_EXE := "/cygdrive/c/Users/usuario/Projetos/semigrupos-numericos-buchweitz/bin/buchweitz.exe";
 #############################################################################
 
 if not IsBound(BUCHWEITZ_EXE) then BUCHWEITZ_EXE := ""; fi;
@@ -30,7 +30,7 @@ end;
 
 # ConjuntoDeBuchweitzEmC(listaDeGapsets, N)
 #   Para cada conjunto de lacunas devolve rec(card := [#1L..#NL], ns := [...]).
-#   Mesmo resultado de CardinalidadesDasSomas/ConjuntoDeBuchweitz (src/buchweitz.g),
+#   Mesmo resultado de CardinalidadesDasSomas/ConjuntoDeBuchweitz (src/gap/buchweitz.g),
 #   calculado em C.
 ConjuntoDeBuchweitzEmC := function(gapsets, N)
     local entrada, saida, linhas, res, l, partes;

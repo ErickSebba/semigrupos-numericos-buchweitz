@@ -7,7 +7,7 @@
 set -u
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$RAIZ"
-GCC="${GCC:-/c/Users/erick/AppData/Local/Programs/winlibs-gcc-16.2.0/mingw64/bin/gcc.exe}"
+GCC="${GCC:-$(command -v gcc 2>/dev/null || ls -d "$(cygpath -u "${LOCALAPPDATA:-}" 2>/dev/null)"/Programs/winlibs-*/mingw64/bin/gcc.exe 2>/dev/null | head -1)}"
 LOG="logs/testes/$(date +%Y-%m-%d)_testes.log"
 mkdir -p logs/testes bin
 falhas=0
@@ -17,7 +17,9 @@ erro() { echo "  FALHOU $1"; falhas=$((falhas+1)); }
 {
 echo "# Testes — $(date '+%Y-%m-%d %H:%M:%S %z')"
 echo "== 1. Compilação do C"
-if "$GCC" -O3 -mpopcnt -fopenmp -static -Wall -Wextra -o bin/buchweitz.exe src/c/buchweitz.c 2>&1; then
+ESTATICO=""; case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) ESTATICO="-static";; esac   # -static só no Windows
+if [ -z "$GCC" ]; then erro "gcc não encontrado (defina a variável GCC)"; echo "falhas: $falhas"; exit 1; fi
+if "$GCC" -O3 -mpopcnt -fopenmp $ESTATICO -Wall -Wextra -o bin/buchweitz.exe src/c/buchweitz.c 2>&1; then
   ok "gcc ($("$GCC" --version | head -1))"
 else
   erro "compilação"; echo "falhas: $falhas"; exit 1
@@ -37,12 +39,16 @@ muitos="$(./bin/buchweitz.exe arvore 20 6 8 | tr -d '\r' | grep -v '^#')"
 [ "$um" = "$muitos" ] && ok "1 thread = 8 threads (g<=20, N=6)" || erro "resultado depende do número de threads"
 
 echo "== 3. Testes do GAP (tests/buchweitz.tst)"
+if ! ls -d "$(cygpath -u "${GAP_ROOT_WIN:-$(ls -d "C:/Program Files"/GAP-* 2>/dev/null | sort -V | tail -1)}" 2>/dev/null)"/runtime/opt/gap-* >/dev/null 2>&1; then
+  echo "  pulado (GAP para Windows não encontrado; os testes do GAP usam scripts/rodar_gap.sh)"
+  echo "== Resultado: $falhas falha(s)"; exit $falhas
+fi
 T="$(mktemp --suffix=.g)"
 cat > "$T" <<EOF
 BUCHWEITZ_EXE := "$(cygpath -m "$RAIZ/bin/buchweitz.exe" | sed 's#^\([A-Za-z]\):#/cygdrive/\L\1#')";;
 Print("#RESULTADO_TESTE ", Test("$(cygpath -m "$RAIZ/tests/buchweitz.tst" | sed 's#^\([A-Za-z]\):#/cygdrive/\L\1#')"), "\n");
 EOF
-bash scripts/rodar_gap.sh logs/testes/gap_test.log 1800 src/buchweitz.g src/saltos.g src/ponte_c.g "$T" > /dev/null
+bash scripts/rodar_gap.sh logs/testes/gap_test.log 1800 src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g "$T" > /dev/null
 rm -f "$T"
 if grep -q '#RESULTADO_TESTE true' logs/testes/gap_test.log; then
   ok "Test(buchweitz.tst) — detalhes em logs/testes/gap_test.log"

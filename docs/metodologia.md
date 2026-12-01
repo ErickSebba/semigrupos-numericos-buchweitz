@@ -27,14 +27,14 @@ Cada correção tem um motivo e uma medida antes × depois com **os mesmos parâ
 
 | Arquivo | O que faz |
 |---|---|
-| `src/buchweitz.g` | GAP. Calcula #nL pela relação kL = (k−1)L + L, em vez de gerar as gⁿ tuplas |
-| `src/saltos.g` | GAP. Funções de saltos (Erick e Téo), corrigidas |
+| `src/gap/buchweitz.g` | GAP. Calcula #nL pela relação kL = (k−1)L + L, em vez de gerar as gⁿ tuplas |
+| `src/gap/saltos.g` | GAP. Funções de saltos (Erick e Téo), corrigidas |
 | `src/c/buchweitz.c` | C. Vetores de bits, mais o percurso da árvore de semigrupos sem guardá-los na memória. Paralelo com OpenMP |
-| `src/ponte_c.g` | O GAP chama o programa em C |
+| `src/gap/ponte_c.g` | O GAP chama o programa em C |
 
 ## 4. Conferir contra resultados conhecidos
 
-Nenhum número de referência foi escrito de memória. Fontes e valores estão em `dados/referencias.md`:
+Nenhum número de referência foi escrito de memória. Fontes e valores estão em `resultados/referencias.md`:
 - **n_g:** OEIS A007323. Conferido para g ≤ 44.
 - **NB₂(g):** tabela de Komeda (1998), reproduzida por Kaplan e Ye (2013). Conferido para g = 16…25.
 - **Exemplos de Eliahou et al. (2023):** o exemplo de Buchweitz e o semigrupo ⟨3,7⟩.

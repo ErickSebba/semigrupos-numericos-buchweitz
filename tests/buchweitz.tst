@@ -1,4 +1,4 @@
-# Testes de src/buchweitz.g, src/saltos.g e src/ponte_c.g
+# Testes de src/gap/buchweitz.g, src/gap/saltos.g e src/gap/ponte_c.g
 # Fontes dos valores esperados: [mão] = calculado à mão (docs/definicoes.md);
 # [EGMV] = Eliahou, García-García, Marín-Aragón, Vigneron-Tenorio (2023);
 # [KY/Komeda] = tabela de Komeda (1998) reproduzida em Kaplan & Ye (2013);

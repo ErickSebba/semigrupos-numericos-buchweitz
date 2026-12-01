@@ -1,4 +1,4 @@
-BUCHWEITZ_EXE := "/cygdrive/c/Users/erick/Projetos/semigrupos-numericos-buchweitz/bin/buchweitz.exe";;
+BUCHWEITZ_EXE := "/cygdrive/c/Users/usuario/Projetos/semigrupos-numericos-buchweitz/bin/buchweitz.exe";;
 ConjuntoDeBuchweitzEmC([[1,3], Concatenation([1..12],[19,21,24,25])], 4);
 tab := ArvoreBuchweitzEmC(17, 6);;
 List(tab, r -> [r.genero, r.ng, r.falhamN2, r.falhamAte]);

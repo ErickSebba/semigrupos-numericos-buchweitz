@@ -8,6 +8,15 @@ Repositório da iniciação científica **"O estudo da condição de Buchweitz v
 
 O repositório guarda o código da época **como ele era**, a reprodução desse código com logs e uma versão corrigida que leva a verificação até o **gênero 44**.
 
+**Para ler sem rodar nada:**
+- [resumo da revisão (2 páginas)](docs/resumo-para-orientador.md)
+- [tabela de resultados](docs/resultados.md)
+- [figuras](resultados/figuras/)
+
+**Para ver funcionando no Windows, sem programar:** instale o GAP e dê dois cliques em `rodar_exemplos.bat`. O passo a passo está em [docs/como-rodar.md](docs/como-rodar.md).
+
+*Summary in English: [README.en.md](README.en.md).*
+
 ## O problema
 
 Um **semigrupo numérico** S é um subconjunto de ℕ₀ que contém o 0, é fechado para a soma e deixa de fora um número finito de naturais. Os números que ficam de fora são as **lacunas** L, e o **gênero** g é quantas lacunas existem. Se S é um semigrupo de Weierstrass, vale a **condição de Buchweitz**:
@@ -42,7 +51,7 @@ O código da época está em [`original/`](original/), recuperado do texto dos r
    | `main(16,6,13)` | 2 h 46 min, no limite de 2 GB | 0,22 s |
    | `main(16,7,13)` | erro de memória | 0,25 s |
 
-3. **Gêneros maiores.** Um programa em C percorre a árvore de todos os semigrupos sem guardá-los na memória, em paralelo. O GAP pode chamar esse programa (`src/ponte_c.g`). Todos os semigrupos com g ≤ 44 (≈14 bilhões) foram testados em 51 min.
+3. **Gêneros maiores.** Um programa em C percorre a árvore de todos os semigrupos sem guardá-los na memória, em paralelo. O GAP pode chamar esse programa (`src/gap/ponte_c.g`). Todos os semigrupos com g ≤ 44 (≈14 bilhões) foram testados em 51 min.
 4. **Outras correções.** São 16 problemas no total, cada um com motivo e comparação antes × depois, em [`docs/comparacao.md`](docs/comparacao.md). Entre eles: saída repetida, filtro de uma única multiplicidade, `ksgps` com variável inexistente e `SumsOfNGaps` sem repetição.
 5. **Testes e previsão de tempo.** Os testes rodam com um único comando. O tempo foi previsto pela complexidade antes de cada execução longa, com erro entre −18% e +11% ([`docs/complexidade.md`](docs/complexidade.md)).
 
@@ -81,7 +90,7 @@ No GAP:
 
 ```gap
 LoadPackage("numericalsgps");
-Read("src/buchweitz.g");
+Read("src/gap/buchweitz.g");
 L := Concatenation([1..12], [19,21,24,25]);;   # exemplo de Buchweitz, g = 16
 CardinalidadesDasSomas(L, 3);                   # [ 16, 46, 73 ]
 ConjuntoDeBuchweitz(L, 10);                     # [ 2 ]  (viola só em n = 2)
@@ -110,14 +119,24 @@ Para reproduzir um experimento com log, use `scripts/rodar_gap.sh` ou `scripts/r
 
 | Pasta | Conteúdo |
 |---|---|
+| `rodar_exemplos.bat` | demonstração guiada no Windows (dois cliques) |
+| `exemplos/` | o arquivo da demonstração |
 | `original/` | código da época, sem correções, e as saídas guardadas |
-| `src/` | versão corrigida (GAP e C) |
+| `src/gap/`, `src/c/` | versão corrigida em GAP e em C |
 | `tests/` | testes |
-| `scripts/` | executores que gravam os logs |
+| `scripts/` | executores que gravam os logs e geram tabelas e figuras |
 | `experimentos/` | as chamadas de cada experimento |
-| `logs/` | logs completos: `fase3/` (original), `fase4/` (nova), `testes/` |
-| `dados/` | números de referência e violadores encontrados |
-| `docs/` | definições, metodologia, comparação, complexidade, resultados, pontos em aberto e referências |
+| `logs/` | logs completos: `fase3/` (original), `fase4/` (nova), `extras/`, `testes/` |
+| `resultados/` | tabelas (CSV), figuras, números de referência e violadores encontrados |
+| `docs/` | como rodar, definições, metodologia, comparação, complexidade, resultados, extras, pontos em aberto e referências |
+
+Os nomes de usuário que apareciam em caminhos de arquivo nos logs foram trocados por `usuario`.
+
+## Licença e citação
+
+- **Código:** MIT ([`LICENSE`](LICENSE)).
+- **Textos e dados:** CC BY 4.0 ([`LICENSE-CC-BY-4.0.md`](LICENSE-CC-BY-4.0.md)).
+- **Para citar:** veja [`CITATION.cff`](CITATION.cff), ou use o botão "Cite this repository" do GitHub.
 
 ## Referências principais
 
