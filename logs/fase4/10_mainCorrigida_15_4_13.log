@@ -1,0 +1,184 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase4/10_mainCorrigida_15_4_13.log 3600 src/buchweitz.g experimentos/fase4/n_main_15_4_13.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:54:34 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   3600s
+situacao:       terminou normalmente
+codigo saida:   0
+tempo parede:   2.84s (inclui ~3s de inicialização do GAP)
+arquivos:       src/buchweitz.g experimentos/fase4/n_main_15_4_13.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+#############################################################################
+##  buchweitz.g  —  versão corrigida e otimizada (2026)
+##
+##  Condição de Buchweitz: se S é semigrupo de Weierstrass de gênero g, com
+##  conjunto de lacunas L, então  #nL <= (2n-1)(g-1)  para todo n >= 2,
+##  onde nL = { l1 + ... + ln : li em L } (somas COM repetição).
+##
+##  Autor: Erick G. B. Sebba (IC VIC/UFMT 2024-2025, orientação: Prof. Gilberto
+##  Brito de Almeida Filho). Revisão de 2026: ver docs/comparacao.md.
+##
+##  Requer: LoadPackage("numericalsgps");
+#############################################################################
+
+# ---------------------------------------------------------------------------
+# CardinalidadesDasSomas(gaps, N)
+#   Retorna a lista [ #1L, #2L, ..., #NL ].
+#   Correção da explosão de memória: em vez de gerar as |L|^n tuplas ordenadas
+#   (Tuples), constrói kL a partir de (k-1)L, pois kL = (k-1)L + L.
+#   kL é guardado como lista booleana indexada pelo valor da soma
+#   (kL está contido em [k, kF], F = max L). Custo: soma de #(k-1)L * g passos.
+# ---------------------------------------------------------------------------
+CardinalidadesDasSomas := function(gaps, N)
+    local F, tam, atual, prox, card, k, x, l;
+    if Length(gaps) = 0 or N < 1 then
+        return List([1..Maximum(N, 0)], k -> 0);
+    fi;
+    F := Maximum(gaps);
+    tam := N * F;
+    atual := BlistList([1..tam], gaps);
+    card := [ SizeBlist(atual) ];
+    for k in [2..N] do
+        prox := BlistList([1..tam], []);
+        for x in ListBlist([1..tam], atual) do
+            for l in gaps do
+                prox[x + l] := true;
+            od;
+        od;
+        atual := prox;
+        Add(card, SizeBlist(atual));
+    od;
+    return card;
+end;
+
+# ---------------------------------------------------------------------------
+# SomasDeNLacunas(gaps, n)  —  o conjunto nL (substitui SumsOfNGaps, que usava
+# Combinations, sem repetição, e por isso não calculava nL).
+# ---------------------------------------------------------------------------
+SomasDeNLacunas := function(gaps, n)
+    local somas, k, s, l;
+    somas := Set(gaps);
+    for k in [2..n] do
+        s := [];
+        for l in gaps do
+            Append(s, somas + l);
+        od;
+        somas := Set(s);
+    od;
+    return somas;
+end;
+
+# ---------------------------------------------------------------------------
+# somaDosElementosNova(gaps, n)  —  mesma entrada e saída da somaDosElementos
+# original (#nL), sem Tuples. Serve para a comparação antes x depois.
+# ---------------------------------------------------------------------------
+somaDosElementosNova := function(gaps, n)
+    return CardinalidadesDasSomas(gaps, n)[n];
+end;
+
+# ---------------------------------------------------------------------------
+# ConjuntoDeBuchweitz(gaps, N)
+#   Retorna os n em [2..N] que VIOLAM a condição: #nL > (2n-1)(g-1).
+#   (É Buch(S) ∩ [2..N], na notação de Eliahou et al.)
+#   Lista vazia = nenhuma violação até N (o que NÃO prova que S é de Weierstrass,
+#   e também não prova que não há violação para n > N).
+#   Para g <= 1 a desigualdade não se aplica (o teorema é para g >= 2): retorna [].
+# ---------------------------------------------------------------------------
+ConjuntoDeBuchweitz := function(gaps, N)
+    local g, card;
+    g := Length(gaps);
+    if g < 2 or N < 2 then
+        return [];
+    fi;
+    card := CardinalidadesDasSomas(gaps, N);
+    return Filtered([2..N], n -> card[n] > (2*n - 1) * (g - 1));
+end;
+
+# ---------------------------------------------------------------------------
+# ViolaBuchweitz(S, N)  —  true se o semigrupo S viola a condição para algum
+# n em [2..N]. Aceita o semigrupo ou a lista de lacunas.
+# ---------------------------------------------------------------------------
+ViolaBuchweitz := function(S, N)
+    local gaps;
+    if IsNumericalSemigroup(S) then gaps := Gaps(S); else gaps := S; fi;
+    return ConjuntoDeBuchweitz(gaps, N) <> [];
+end;
+
+# ---------------------------------------------------------------------------
+# VarreduraBuchweitz(g, N [, m])
+#   Testa TODOS os semigrupos de gênero g (ou só os de multiplicidade m).
+#   Retorna um registro com:
+#     genero, N, multiplicidade (0 = todas), total (quantos foram testados),
+#     falhamN2   (quantos violam com n = 2),
+#     falhamAte  (quantos violam para algum n em [2..N]),
+#     porN       (porN[n] = quantos violam com aquele n),
+#     violadores (lista de rec(lacunas, multiplicidade, ns)), sem repetição.
+#   Corrige: a saída original misturava [ ] e repetia o mesmo gapset uma vez
+#   por n violado; a multiplicidade agora vem de Multiplicity(S).
+# ---------------------------------------------------------------------------
+VarreduraBuchweitz := function(arg)
+    local g, N, m, sgps, res, S, gaps, ns, n;
+    g := arg[1]; N := arg[2];
+    if Length(arg) >= 3 then m := arg[3]; else m := 0; fi;
+    sgps := NumericalSemigroupsWithGenus(g);
+    if m > 0 then
+        sgps := Filtered(sgps, S -> Multiplicity(S) = m);
+    fi;
+    res := rec(genero := g, N := N, multiplicidade := m,
+               total := Length(sgps), falhamN2 := 0, falhamAte := 0,
+               porN := List([1..N], n -> 0), violadores := []);
+    for S in sgps do
+        gaps := Gaps(S);
+        ns := ConjuntoDeBuchweitz(gaps, N);
+        if ns <> [] then
+            res.falhamAte := res.falhamAte + 1;
+            if 2 in ns then res.falhamN2 := res.falhamN2 + 1; fi;
+            for n in ns do res.porN[n] := res.porN[n] + 1; od;
+            Add(res.violadores, rec(lacunas := gaps,
+                                    multiplicidade := Multiplicity(S),
+                                    ns := ns));
+        fi;
+    od;
+    return res;
+end;
+
+# ---------------------------------------------------------------------------
+# mainCorrigida(g, N, m)  —  mesma interface da main original, mas:
+#   - imprime cada semigrupo violador uma única vez, com os n que violam;
+#   - m = 0 testa todas as multiplicidades.
+# ---------------------------------------------------------------------------
+mainCorrigida := function(g, N, m)
+    local r, v;
+    r := VarreduraBuchweitz(g, N, m);
+    for v in r.violadores do
+        Print(v.lacunas, "  m=", v.multiplicidade, "  n=", v.ns, "\n");
+    od;
+    Print("# genero ", g, ", N=", N, ", multiplicidade ",
+          m, " (0=todas): ", r.falhamAte, " de ", r.total,
+          " violam; com n=2: ", r.falhamN2, "\n");
+    return r;
+end;
+
+t := Runtime();; r := mainCorrigida(15,4,13);; Print("#tempo_gap_ms ", Runtime() - t, "\n");
+
+QUIT;
+
+================ SAÍDA ================
+function( gaps, N ) ... end
+function( gaps, n ) ... end
+function( gaps, n ) ... end
+function( gaps, N ) ... end
+function( S, N ) ... end
+function( arg... ) ... end
+function( g, N, m ) ... end
+# genero 15, N=4, multiplicidade 13 (0=todas): 0 de 234 violam; com n=2: 0
+#tempo_gap_ms 78

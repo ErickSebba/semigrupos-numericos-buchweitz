@@ -1,0 +1,324 @@
+/*
+ * buchweitz.c — verificação da condição de Buchweitz sem guardar semigrupos na memória.
+ *
+ * Condição de Buchweitz: se S é de Weierstrass, com gênero g >= 2 e lacunas L,
+ * então #nL <= (2n-1)(g-1) para todo n >= 2  (nL = somas de n lacunas, com repetição).
+ *
+ * Dois modos:
+ *
+ *   buchweitz arvore <G> <N> [threads] [arquivo_violadores]
+ *       Percorre a árvore de TODOS os semigrupos numéricos até o gênero G
+ *       (filhos de S: S \ {x}, x gerador mínimo de S com x > Frobenius(S)).
+ *       Para cada gênero g imprime: n_g, quantos violam com n = 2, quantos violam
+ *       para algum n em [2..N], quantos violam em cada n, e o tempo.
+ *       Memória O(G) por thread: nenhum semigrupo é guardado.
+ *       Se arquivo_violadores for dado, grava "g m | lacunas | ns" de cada violador
+ *       que NÃO falha em n = 2 (os que falham em n = 2 são só contados).
+ *
+ *   buchweitz lacunas <N>
+ *       Lê da entrada padrão uma lista de lacunas por linha ("1 2 3 7") e imprime
+ *       "#1L #2L ... #NL | ns_que_violam". Usado pelo GAP (src/ponte_c.g).
+ *
+ * #nL é calculado com vetores de bits: kL = (k-1)L + L, ou seja,
+ *   B_k = OU_{l em L} (B_{k-1} << l).
+ * Como L contém [1, m-1] (m = multiplicidade), os deslocamentos por 1..m-1 são
+ * feitos por "dobramento" em O(log m) passos; só as lacunas > m são deslocadas
+ * uma a uma.
+ *
+ * Compilar:  gcc -O3 -mpopcnt -fopenmp -static -o buchweitz.exe buchweitz.c
+ *            (sem -march=native: com AVX o GCC/Windows desalinha a pilha nas tarefas OpenMP)
+ *
+ * Autor: Erick G. B. Sebba (2026), continuação da IC VIC/UFMT 2024-2025.
+ */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdint.h>
+#include <time.h>
+#ifdef _OPENMP
+#include <omp.h>
+#endif
+
+#define GMAX 80               /* gênero máximo suportado pela árvore          */
+#define CMAX (2 * GMAX + 2)   /* condutor <= 2g                                */
+#define NMAX 64               /* maior n testado                               */
+#define WMAX ((NMAX * CMAX) / 64 + 4)  /* palavras de 64 bits do vetor de somas */
+
+typedef uint64_t u64;
+
+/* ---------------- vetor de bits ---------------- */
+
+static inline void bs_zero(u64 *a, int w) { memset(a, 0, (size_t)w * sizeof(u64)); }
+
+/* dst |= src << s   (w palavras) */
+static inline void bs_or_shift(u64 *dst, const u64 *src, int w, int s) {
+    int q = s >> 6, r = s & 63;
+    if (r == 0) {
+        for (int i = w - 1; i >= q; i--) dst[i] |= src[i - q];
+    } else {
+        for (int i = w - 1; i > q; i--)
+            dst[i] |= (src[i - q] << r) | (src[i - q - 1] >> (64 - r));
+        dst[q] |= src[0] << r;
+    }
+}
+
+static inline int bs_count(const u64 *a, int w) {
+    int c = 0;
+    for (int i = 0; i < w; i++) c += __builtin_popcountll(a[i]);
+    return c;
+}
+
+/*
+ * cardinalidades: card[k] = #kL para k = 1..N.
+ * gaps[0..g-1] em ordem crescente; m = multiplicidade (gaps contém 1..m-1).
+ */
+static void cardinalidades(const int *gaps, int g, int m, int N, int *card) {
+    u64 A[WMAX], B[WMAX], T[WMAX];
+    int F = gaps[g - 1];
+    int w = (N * F) / 64 + 2;
+    bs_zero(A, w);
+    for (int i = 0; i < g; i++) A[gaps[i] >> 6] |= 1ULL << (gaps[i] & 63);
+    card[1] = g;
+    for (int k = 2; k <= N; k++) {
+        bs_zero(B, w);
+        /* deslocamentos por 1..m-1: T cobre [1, p], dobrando p */
+        int run = m - 1;          /* lacunas 1..m-1 */
+        if (run >= 1) {
+            memcpy(T, A, (size_t)w * sizeof(u64));
+            bs_zero(B, w);
+            bs_or_shift(B, T, w, 1);            /* B = A<<1, cobre [1,1] */
+            int p = 1;
+            while (2 * p <= run) {              /* B cobre [1,2p] */
+                memcpy(T, B, (size_t)w * sizeof(u64));
+                bs_or_shift(B, T, w, p);
+                p *= 2;
+            }
+            if (p < run) {                      /* completa até run */
+                memcpy(T, B, (size_t)w * sizeof(u64));
+                bs_or_shift(B, T, w, run - p);
+            }
+        }
+        for (int i = (m - 1); i < g; i++)       /* lacunas maiores que m */
+            bs_or_shift(B, A, w, gaps[i]);
+        memcpy(A, B, (size_t)w * sizeof(u64));
+        card[k] = bs_count(A, w);
+    }
+}
+
+/* Devolve a máscara (bit n) dos n em [2..N] que violam; preenche card se != NULL. */
+static u64 testa(const int *gaps, int g, int m, int N, int *card_out) {
+    int card[NMAX + 1];
+    u64 viol = 0;
+    if (g < 2) return 0;
+    cardinalidades(gaps, g, m, N, card);
+    for (int n = 2; n <= N; n++)
+        if ((long)card[n] > (long)(2 * n - 1) * (g - 1)) viol |= 1ULL << n;
+    if (card_out) memcpy(card_out, card, sizeof(int) * (N + 1));
+    return viol;
+}
+
+/* ---------------- árvore de semigrupos ---------------- */
+
+typedef struct {
+    unsigned char lac[CMAX + GMAX + 2]; /* lac[x]=1 se x é lacuna */
+    int g, F, m;
+} Sgp;
+
+typedef struct {
+    long long ng[GMAX + 1], nb2[GMAX + 1], nbate[GMAX + 1];
+    long long porN[GMAX + 1][NMAX + 1];
+} Contagens;
+
+static int G_alvo, N_alvo;
+static FILE *fviol = NULL;
+
+static void registra(const Sgp *S, Contagens *C) {
+    int gaps[GMAX], g = 0;
+    for (int x = 1; x <= S->F; x++) if (S->lac[x]) gaps[g++] = x;
+    C->ng[S->g]++;
+    u64 v = testa(gaps, g, S->m, N_alvo, NULL);
+    if (v) {
+        C->nbate[S->g]++;
+        if (v & 4ULL) C->nb2[S->g]++;
+        for (int n = 2; n <= N_alvo; n++) if (v >> n & 1ULL) C->porN[S->g][n]++;
+        /* grava só os violadores que PASSAM em n = 2 (os que falham em n = 2 são
+           muitos, ~10^6 em g = 36, e já aparecem nas contagens) */
+        if (fviol && !(v & 4ULL)) {
+#pragma omp critical
+            {
+                fprintf(fviol, "%d %d |", S->g, S->m);
+                for (int i = 0; i < g; i++) fprintf(fviol, " %d", gaps[i]);
+                fprintf(fviol, " |");
+                for (int n = 2; n <= N_alvo; n++) if (v >> n & 1ULL) fprintf(fviol, " %d", n);
+                fprintf(fviol, "\n");
+            }
+        }
+    }
+}
+
+/* x (> F) é gerador mínimo de S se não é soma de dois elementos não nulos de S */
+static int eh_gerador(const Sgp *S, int x) {
+    for (int a = S->m; a <= x / 2; a++)
+        if (!S->lac[a] && !S->lac[x - a]) return 0;
+    return 1;
+}
+
+static void filhos(const Sgp *S, Contagens *C);
+
+static void visita(const Sgp *S, Contagens *C) {
+    registra(S, C);
+    if (S->g < G_alvo) filhos(S, C);
+}
+
+static void filhos(const Sgp *S, Contagens *C) {
+    /* geradores mínimos maiores que F estão em [F+1, F+m] */
+    for (int x = S->F + 1; x <= S->F + S->m; x++) {
+        if (!eh_gerador(S, x)) continue;
+        Sgp T = *S;
+        T.lac[x] = 1;
+        T.g = S->g + 1;
+        T.F = x;
+        T.m = (x == S->m) ? S->m + 1 : S->m;
+        visita(&T, C);
+    }
+}
+
+/*
+ * Paralelismo: a árvore é muito desbalanceada (quase todos os semigrupos descendem
+ * de poucos nós, perto do semigrupo ordinário). Por isso NÃO basta dividir os nós
+ * de um gênero fixo entre as threads: cada filho de um nó com gênero < corte vira
+ * uma tarefa OpenMP; abaixo do corte, a recursão é sequencial.
+ * Cada thread soma nas suas próprias contagens (sem disputa).
+ */
+static int corte_tarefas;
+static Contagens *por_thread;
+
+static void visita_tarefas(Sgp S) {
+    int t = 0;
+#ifdef _OPENMP
+    t = omp_get_thread_num();
+#endif
+    registra(&S, &por_thread[t]);
+    if (S.g >= G_alvo) return;
+    for (int x = S.F + 1; x <= S.F + S.m; x++) {
+        if (!eh_gerador(&S, x)) continue;
+        Sgp T = S;
+        T.lac[x] = 1; T.g = S.g + 1; T.F = x;
+        T.m = (x == S.m) ? S.m + 1 : S.m;
+        if (T.g < corte_tarefas) {
+#pragma omp task firstprivate(T)
+            visita_tarefas(T);
+        } else {
+            int t2 = 0;
+#ifdef _OPENMP
+            t2 = omp_get_thread_num();
+#endif
+            visita(&T, &por_thread[t2]);
+        }
+    }
+}
+
+static int modo_arvore(int G, int N, int threads, const char *arq) {
+    if (G > GMAX || N > NMAX || N < 2) {
+        fprintf(stderr, "limites: G <= %d, 2 <= N <= %d\n", GMAX, NMAX);
+        return 2;
+    }
+    G_alvo = G; N_alvo = N;
+    if (arq) { fviol = fopen(arq, "w"); if (!fviol) { perror(arq); return 2; } }
+#ifdef _OPENMP
+    if (threads > 0) omp_set_num_threads(threads);
+#endif
+    Contagens *total = calloc(1, sizeof(Contagens));
+    Sgp raiz; memset(&raiz, 0, sizeof raiz);
+    raiz.g = 0; raiz.F = -1; raiz.m = 1;   /* N0 = <1> */
+    /* N0: geradores > F=-1 em [0, 0]? tratamos à parte: filho único <2,3> etc. */
+    /* A partir de N0, o único gerador mínimo é 1 -> filho {lacunas {1}} = <2,3>. */
+    struct timespec t0, t1;
+    clock_gettime(CLOCK_MONOTONIC, &t0);
+    total->ng[0] = 1;
+    if (G >= 1) {
+        Sgp s1; memset(&s1, 0, sizeof s1);
+        s1.lac[1] = 1; s1.g = 1; s1.F = 1; s1.m = 2;
+        /* gêneros < corte geram tarefas; padrão G-4 (medido em logs/fase4/21_threads:
+           G=32, 16 threads: folga 14 -> 40 s, 10 -> 17 s, 6 -> 6,8 s, 4 -> 6,0 s, 2 -> 6,1 s),
+           ajustável com a variável de ambiente BUCH_CORTE = G - corte */
+        int folga = getenv("BUCH_CORTE") ? atoi(getenv("BUCH_CORTE")) : 4;
+        corte_tarefas = G - folga > 2 ? G - folga : 2;
+        int nt = 1;
+#ifdef _OPENMP
+        nt = omp_get_max_threads();
+#endif
+        Contagens *loc = calloc((size_t)nt, sizeof(Contagens));
+        por_thread = loc;
+#pragma omp parallel
+#pragma omp single
+        visita_tarefas(s1);
+        for (int t = 0; t < nt; t++)
+            for (int g = 0; g <= G; g++) {
+                total->ng[g] += loc[t].ng[g];
+                total->nb2[g] += loc[t].nb2[g];
+                total->nbate[g] += loc[t].nbate[g];
+                for (int n = 0; n <= N; n++) total->porN[g][n] += loc[t].porN[g][n];
+            }
+        free(loc);
+    }
+    clock_gettime(CLOCK_MONOTONIC, &t1);
+    double seg = (double)(t1.tv_sec - t0.tv_sec) + 1e-9 * (double)(t1.tv_nsec - t0.tv_nsec);
+    printf("# G=%d N=%d threads=%d tempo_total_s=%.3f\n", G, N,
+#ifdef _OPENMP
+           omp_get_max_threads(),
+#else
+           1,
+#endif
+           seg);
+    printf("# genero n_g falham_n2 falham_algum_n<=N");
+    for (int n = 2; n <= N; n++) printf(" n=%d", n);
+    printf("\n");
+    for (int g = 0; g <= G; g++) {
+        printf("%d %lld %lld %lld", g, total->ng[g], total->nb2[g], total->nbate[g]);
+        for (int n = 2; n <= N; n++) printf(" %lld", total->porN[g][n]);
+        printf("\n");
+    }
+    if (fviol) fclose(fviol);
+    free(total);
+    return 0;
+}
+
+static int modo_lacunas(int N) {
+    char linha[1 << 16];
+    if (N < 1 || N > NMAX) { fprintf(stderr, "1 <= N <= %d\n", NMAX); return 2; }
+    while (fgets(linha, sizeof linha, stdin)) {
+        int gaps[CMAX], g = 0, card[NMAX + 1];
+        char *p = linha, *e;
+        for (;;) {
+            long x = strtol(p, &e, 10);
+            if (e == p) break;
+            if (g >= CMAX || x < 1 || x > CMAX) { fprintf(stderr, "lacuna fora do limite\n"); return 2; }
+            gaps[g++] = (int)x; p = e;
+        }
+        if (g == 0) { printf("|\n"); continue; }
+        /* ordena (insertion sort) e calcula a multiplicidade */
+        for (int i = 1; i < g; i++) { int t = gaps[i], j = i - 1; while (j >= 0 && gaps[j] > t) { gaps[j + 1] = gaps[j]; j--; } gaps[j + 1] = t; }
+        int m = 1; while (m <= g && gaps[m - 1] == m) m++;
+        u64 v = testa(gaps, g, m, N, card);
+        if (g < 2) { card[1] = g; for (int k = 2; k <= N; k++) card[k] = (g == 1) ? 1 : 0; }
+        for (int k = 1; k <= N; k++) printf("%d ", card[k]);
+        printf("|");
+        for (int n = 2; n <= N; n++) if (v >> n & 1ULL) printf(" %d", n);
+        printf("\n");
+    }
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    if (argc >= 4 && strcmp(argv[1], "arvore") == 0)
+        return modo_arvore(atoi(argv[2]), atoi(argv[3]),
+                           argc >= 5 ? atoi(argv[4]) : 0, argc >= 6 ? argv[5] : NULL);
+    if (argc >= 3 && strcmp(argv[1], "lacunas") == 0)
+        return modo_lacunas(atoi(argv[2]));
+    fprintf(stderr,
+            "uso:\n  %s arvore <G> <N> [threads] [arquivo_violadores]\n"
+            "  %s lacunas <N>   (lacunas pela entrada padrão, uma lista por linha)\n",
+            argv[0], argv[0]);
+    return 2;
+}
