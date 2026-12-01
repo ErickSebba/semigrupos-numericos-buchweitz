@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440" role="img" aria-label="Menor gênero com uma violação em cada n">
+
+  <style>
+    .sup{fill:#ffffff}.t1{fill:#191919}.t2{fill:#666666}.grade{stroke:#e5e5e5}.eixo{stroke:#999999}
+    .s1{stroke:#257de0;fill:#257de0}.s2{stroke:#f47230;fill:#f47230}.s3{stroke:#00b894;fill:#00b894}
+    .s1.sem,.s2.sem,.s3.sem{fill:none}
+    @media (prefers-color-scheme: dark){
+      .sup{fill:#191919}.t1{fill:#efefef}.t2{fill:#9c9c9c}.grade{stroke:#333333}.eixo{stroke:#666666}
+      .s1{stroke:#338ced;fill:#338ced}.s2{stroke:#e76624;fill:#e76624}.s3{stroke:#00a888;fill:#00a888}
+    }
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  </style>
+  <rect class="sup" width="780" height="440" rx="8"/>
+  <text class="t1" x="70" y="30" font-size="17" font-weight="600">Menor gênero com uma violação em cada n</text>
+  <text class="t2" x="70" y="50" font-size="12.5">Para cada n, o menor g em que algum semigrupo tem #nL > (2n − 1)(g − 1)</text>
+  <line class="grade" x1="70" x2="610" y1="362" y2="362" stroke-width="1"/>
+  <text class="t2" x="62" y="366" font-size="11" text-anchor="end">12</text>
+  <line class="grade" x1="70" x2="610" y1="313.6666666666667" y2="313.6666666666667" stroke-width="1"/>
+  <text class="t2" x="62" y="317.6666666666667" font-size="11" text-anchor="end">18</text>
+  <line class="grade" x1="70" x2="610" y1="265.33333333333337" y2="265.33333333333337" stroke-width="1"/>
+  <text class="t2" x="62" y="269.33333333333337" font-size="11" text-anchor="end">24</text>
+  <line class="grade" x1="70" x2="610" y1="217" y2="217" stroke-width="1"/>
+  <text class="t2" x="62" y="221" font-size="11" text-anchor="end">30</text>
+  <line class="grade" x1="70" x2="610" y1="168.66666666666669" y2="168.66666666666669" stroke-width="1"/>
+  <text class="t2" x="62" y="172.66666666666669" font-size="11" text-anchor="end">36</text>
+  <line class="grade" x1="70" x2="610" y1="120.33333333333331" y2="120.33333333333331" stroke-width="1"/>
+  <text class="t2" x="62" y="124.33333333333331" font-size="11" text-anchor="end">42</text>
+  <line class="grade" x1="70" x2="610" y1="72" y2="72" stroke-width="1"/>
+  <text class="t2" x="62" y="76" font-size="11" text-anchor="end">48</text>
+  <text class="t2" x="70" y="380" font-size="11" text-anchor="middle">2</text>
+  <text class="t2" x="137.5" y="380" font-size="11" text-anchor="middle">3</text>
+  <text class="t2" x="205" y="380" font-size="11" text-anchor="middle">4</text>
+  <text class="t2" x="272.5" y="380" font-size="11" text-anchor="middle">5</text>
+  <text class="t2" x="340" y="380" font-size="11" text-anchor="middle">6</text>
+  <text class="t2" x="407.5" y="380" font-size="11" text-anchor="middle">7</text>
+  <text class="t2" x="475" y="380" font-size="11" text-anchor="middle">8</text>
+  <text class="t2" x="542.5" y="380" font-size="11" text-anchor="middle">9</text>
+  <text class="t2" x="610" y="380" font-size="11" text-anchor="middle">10</text>
+  <line class="eixo" x1="70" x2="610" y1="362" y2="362" stroke-width="1"/>
+  <text class="t2" x="340" y="402" font-size="12" text-anchor="middle">n</text>
+  <text class="t2" x="18" y="217" font-size="12" text-anchor="middle" transform="rotate(-90 18 217)">menor gênero g</text>
+  <polyline class="s1 sem" stroke-width="2"  stroke-linejoin="round" points="70,329.77777777777777 137.5,305.6111111111111 205,281.44444444444446 272.5,265.33333333333337 340,233.11111111111111 407.5,217 475,184.77777777777777 542.5,160.61111111111111 610,128.38888888888889"/>
+  <circle class="s1" cx="70" cy="329.77777777777777" r="4.5"/>
+  <circle class="s1" cx="137.5" cy="305.6111111111111" r="4.5"/>
+  <circle class="s1" cx="205" cy="281.44444444444446" r="4.5"/>
+  <circle class="s1" cx="272.5" cy="265.33333333333337" r="4.5"/>
+  <circle class="s1" cx="340" cy="233.11111111111111" r="4.5"/>
+  <circle class="s1" cx="407.5" cy="217" r="4.5"/>
+  <circle class="s1" cx="475" cy="184.77777777777777" r="4.5"/>
+  <circle class="s1" cx="542.5" cy="160.61111111111111" r="4.5"/>
+  <circle class="s1" cx="610" cy="128.38888888888889" r="4.5"/>
+  <text class="t1" x="70" y="319.77777777777777" font-size="11" text-anchor="middle">g = 16</text>
+  <text class="t1" x="137.5" y="295.6111111111111" font-size="11" text-anchor="middle">g = 19</text>
+  <text class="t1" x="205" y="271.44444444444446" font-size="11" text-anchor="middle">g = 22</text>
+  <text class="t1" x="272.5" y="255.33333333333337" font-size="11" text-anchor="middle">g = 24</text>
+  <text class="t1" x="340" y="223.11111111111111" font-size="11" text-anchor="middle">g = 28</text>
+  <text class="t1" x="407.5" y="207" font-size="11" text-anchor="middle">g = 30</text>
+  <text class="t1" x="475" y="174.77777777777777" font-size="11" text-anchor="middle">g = 34</text>
+  <text class="t1" x="542.5" y="150.61111111111111" font-size="11" text-anchor="middle">g = 37</text>
+  <text class="t1" x="610" y="118.38888888888889" font-size="11" text-anchor="middle">g = 41</text>
+
+  <text class="t2" x="70" y="428" font-size="10.5">Fonte: logs/fase4/22_genero_alto/G44_N10_t16.log. O maior n violado cresce devagar com o gênero.</text>
+</svg>

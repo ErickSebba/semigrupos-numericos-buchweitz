@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440" role="img" aria-label="Tempo previsto pela complexidade × tempo medido">
+
+  <style>
+    .sup{fill:#ffffff}.t1{fill:#191919}.t2{fill:#666666}.grade{stroke:#e5e5e5}.eixo{stroke:#999999}
+    .s1{stroke:#257de0;fill:#257de0}.s2{stroke:#f47230;fill:#f47230}.s3{stroke:#00b894;fill:#00b894}
+    .s1.sem,.s2.sem,.s3.sem{fill:none}
+    @media (prefers-color-scheme: dark){
+      .sup{fill:#191919}.t1{fill:#efefef}.t2{fill:#9c9c9c}.grade{stroke:#333333}.eixo{stroke:#666666}
+      .s1{stroke:#338ced;fill:#338ced}.s2{stroke:#e76624;fill:#e76624}.s3{stroke:#00a888;fill:#00a888}
+    }
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  </style>
+  <rect class="sup" width="780" height="440" rx="8"/>
+  <text class="t1" x="70" y="30" font-size="17" font-weight="600">Tempo previsto pela complexidade × tempo medido</text>
+  <text class="t2" x="70" y="50" font-size="12.5">Todos os semigrupos até o gênero G, n ≤ 10, 16 threads. Previsão: T(32) × 1,69^(G − 32), escrita antes de rodar</text>
+  <line class="grade" x1="70" x2="610" y1="362" y2="362" stroke-width="1"/>
+  <text class="t2" x="62" y="366" font-size="11" text-anchor="end">1 s</text>
+  <line class="grade" x1="70" x2="610" y1="289.5" y2="289.5" stroke-width="1"/>
+  <text class="t2" x="62" y="293.5" font-size="11" text-anchor="end">10 s</text>
+  <line class="grade" x1="70" x2="610" y1="217" y2="217" stroke-width="1"/>
+  <text class="t2" x="62" y="221" font-size="11" text-anchor="end">100 s</text>
+  <line class="grade" x1="70" x2="610" y1="144.5" y2="144.5" stroke-width="1"/>
+  <text class="t2" x="62" y="148.5" font-size="11" text-anchor="end">1.000 s</text>
+  <line class="grade" x1="70" x2="610" y1="72" y2="72" stroke-width="1"/>
+  <text class="t2" x="62" y="76" font-size="11" text-anchor="end">10.000 s</text>
+  <text class="t2" x="70" y="380" font-size="11" text-anchor="middle">32</text>
+  <text class="t2" x="160" y="380" font-size="11" text-anchor="middle">34</text>
+  <text class="t2" x="250" y="380" font-size="11" text-anchor="middle">36</text>
+  <text class="t2" x="340" y="380" font-size="11" text-anchor="middle">38</text>
+  <text class="t2" x="430" y="380" font-size="11" text-anchor="middle">40</text>
+  <text class="t2" x="520" y="380" font-size="11" text-anchor="middle">42</text>
+  <text class="t2" x="610" y="380" font-size="11" text-anchor="middle">44</text>
+  <line class="eixo" x1="70" x2="610" y1="362" y2="362" stroke-width="1"/>
+  <text class="t2" x="340" y="402" font-size="12" text-anchor="middle">gênero máximo G</text>
+  <text class="t2" x="18" y="217" font-size="12" text-anchor="middle" transform="rotate(-90 18 217)">segundos (escala log)</text>
+  <polyline class="s2 sem" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round" points="70,305.5840343471858 92.5,297.3231413049402 115,289.0622482626945 137.5,280.80135522044884 160,272.54046217820314 182.5,264.2795691359575 205,256.01867609371186 227.5,247.7577830514662 250,239.49689000922052 272.5,231.23599696697485 295,222.97510392472918 317.5,214.7142108824835 340,206.45331784023784 362.5,198.1924247979922 385,189.9315317557465 407.5,181.67063871350086 430,173.4097456712552 452.5,165.14885262900953 475,156.88795958676386 497.5,148.6270665445182 520,140.36617350227255 542.5,132.10528046002688 565,123.84438741778118 587.5,115.58349437553554 610,107.32260133328987"/>
+  <rect class="s1" x="65.5" y="298.70943965151923" width="9" height="9" rx="1.5"/>
+  <rect class="s1" x="245.5" y="233.13762899118365" width="9" height="9" rx="1.5"/>
+  <rect class="s1" x="425.5" y="170.235768955217" width="9" height="9" rx="1.5"/>
+  <rect class="s1" x="605.5" y="104.63166909192543" width="9" height="9" rx="1.5"/>
+  <text class="t1" x="252" y="267.63762899118365" font-size="11" text-anchor="end">52 s (prev. 49)</text>
+  <text class="t1" x="432" y="204.735768955217" font-size="11" text-anchor="end">383 s (prev. 399)</text>
+  <text class="t1" x="612" y="139.13166909192543" font-size="11" text-anchor="end">3.075 s (prev. 3.257)</text>
+  <line class="s2" x1="626" x2="646" y1="82" y2="82" stroke-width="2" stroke-dasharray="6 4"/>  <text class="t1" x="652" y="86" font-size="12" text-anchor="start">previsto</text>
+  <rect class="s1" x="631.5" y="99.5" width="9" height="9" rx="1.5"/>  <text class="t1" x="652" y="108" font-size="12" text-anchor="start">medido</text>
+
+  <text class="t2" x="70" y="428" font-size="10.5">Fonte: logs/fase4/21_threads e logs/fase4/22_genero_alto; previsões em docs/complexidade.md.</text>
+</svg>

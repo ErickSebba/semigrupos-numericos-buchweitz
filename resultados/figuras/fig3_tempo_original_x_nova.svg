@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440" role="img" aria-label="Tempo da mesma chamada: código original × versão nova">
+
+  <style>
+    .sup{fill:#ffffff}.t1{fill:#191919}.t2{fill:#666666}.grade{stroke:#e5e5e5}.eixo{stroke:#999999}
+    .s1{stroke:#257de0;fill:#257de0}.s2{stroke:#f47230;fill:#f47230}.s3{stroke:#00b894;fill:#00b894}
+    .s1.sem,.s2.sem,.s3.sem{fill:none}
+    @media (prefers-color-scheme: dark){
+      .sup{fill:#191919}.t1{fill:#efefef}.t2{fill:#9c9c9c}.grade{stroke:#333333}.eixo{stroke:#666666}
+      .s1{stroke:#338ced;fill:#338ced}.s2{stroke:#e76624;fill:#e76624}.s3{stroke:#00a888;fill:#00a888}
+    }
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  </style>
+  <rect class="sup" width="780" height="440" rx="8"/>
+  <text class="t1" x="70" y="30" font-size="17" font-weight="600">Tempo da mesma chamada: código original × versão nova</text>
+  <text class="t2" x="70" y="50" font-size="12.5">Escala logarítmica. Original: tempo de parede menos ~2,7 s de inicialização do GAP. Nova: Runtime() do GAP</text>
+  <line class="grade" x1="70" x2="610" y1="362" y2="362" stroke-width="1"/>
+  <text class="t2" x="62" y="366" font-size="11" text-anchor="end">0,01 s</text>
+  <line class="grade" x1="70" x2="610" y1="320.57142857142856" y2="320.57142857142856" stroke-width="1"/>
+  <text class="t2" x="62" y="324.57142857142856" font-size="11" text-anchor="end">0,1 s</text>
+  <line class="grade" x1="70" x2="610" y1="279.14285714285717" y2="279.14285714285717" stroke-width="1"/>
+  <text class="t2" x="62" y="283.14285714285717" font-size="11" text-anchor="end">1 s</text>
+  <line class="grade" x1="70" x2="610" y1="237.71428571428572" y2="237.71428571428572" stroke-width="1"/>
+  <text class="t2" x="62" y="241.71428571428572" font-size="11" text-anchor="end">10 s</text>
+  <line class="grade" x1="70" x2="610" y1="196.2857142857143" y2="196.2857142857143" stroke-width="1"/>
+  <text class="t2" x="62" y="200.2857142857143" font-size="11" text-anchor="end">100 s</text>
+  <line class="grade" x1="70" x2="610" y1="154.85714285714286" y2="154.85714285714286" stroke-width="1"/>
+  <text class="t2" x="62" y="158.85714285714286" font-size="11" text-anchor="end">1.000 s</text>
+  <line class="grade" x1="70" x2="610" y1="113.42857142857144" y2="113.42857142857144" stroke-width="1"/>
+  <text class="t2" x="62" y="117.42857142857144" font-size="11" text-anchor="end">10.000 s</text>
+  <line class="grade" x1="70" x2="610" y1="72" y2="72" stroke-width="1"/>
+  <text class="t2" x="62" y="76" font-size="11" text-anchor="end">100.000 s</text>
+  <line class="eixo" x1="70" x2="610" y1="362" y2="362" stroke-width="1"/>
+  <text class="t2" x="340" y="402" font-size="12" text-anchor="middle"></text>
+  <text class="t2" x="18" y="217" font-size="12" text-anchor="middle" transform="rotate(-90 18 217)">segundos (escala log)</text>
+  <rect class="s2" x="110.5" y="268.66751728797584" width="26" height="93.33248271202416" rx="4"/>
+  <text class="t1" x="123.5" y="262.66751728797584" font-size="10.5" text-anchor="middle">1,79 s</text>
+  <rect class="s1" x="138.5" y="310.8138214852587" width="26" height="51.1861785147413" rx="4"/>
+  <text class="t1" x="151.5" y="304.8138214852587" font-size="10.5" text-anchor="middle">0,172 s</text>
+  <text class="t2" x="137.5" y="380" font-size="11" text-anchor="middle">main(16,3,13)</text>
+  <rect class="s2" x="245.5" y="162.9962393457893" width="26" height="199.0037606542107" rx="4"/>
+  <text class="t1" x="258.5" y="156.9962393457893" font-size="10.5" text-anchor="middle">636 s</text>
+  <rect class="s1" x="273.5" y="307.8323070007383" width="26" height="54.1676929992617" rx="4"/>
+  <text class="t1" x="286.5" y="301.8323070007383" font-size="10.5" text-anchor="middle">0,203 s</text>
+  <text class="t2" x="272.5" y="380" font-size="11" text-anchor="middle">main(16,5,13)</text>
+  <rect class="s2" x="380.5" y="113.45323764274025" width="26" height="248.54676235725975" rx="4"/>
+  <text class="t1" x="393.5" y="107.45323764274025" font-size="10.5" text-anchor="middle">9.986 s</text>
+  <rect class="s1" x="408.5" y="306.4673152423379" width="26" height="55.53268475766208" rx="4"/>
+  <text class="t1" x="421.5" y="300.4673152423379" font-size="10.5" text-anchor="middle">0,219 s</text>
+  <text class="t2" x="407.5" y="380" font-size="11" text-anchor="middle">main(16,6,13)</text>
+  <rect class="s2" x="515.5" y="178.2742094194752" width="26" height="183.7257905805248" rx="4" fill-opacity="0.35"/>
+  <text class="t1" x="528.5" y="158.2742094194752" font-size="10.5" text-anchor="middle">erro de</text>
+  <text class="t1" x="528.5" y="172.2742094194752" font-size="10.5" text-anchor="middle">memória</text>
+  <rect class="s1" x="543.5" y="304.0853424978727" width="26" height="57.914657502127284" rx="4"/>
+  <text class="t1" x="556.5" y="298.0853424978727" font-size="10.5" text-anchor="middle">0,25 s</text>
+  <text class="t2" x="542.5" y="380" font-size="11" text-anchor="middle">main(16,7,13)</text>
+  <rect class="s2" x="626" y="76" width="12" height="12" rx="2"/>  <text class="t1" x="644" y="86" font-size="12" text-anchor="start">original (Tuples)</text>
+  <rect class="s1" x="626" y="98" width="12" height="12" rx="2"/>  <text class="t1" x="644" y="108" font-size="12" text-anchor="start">versão nova</text>
+
+  <text class="t2" x="70" y="428" font-size="10.5">Fonte: logs/fase3/14_main_*.log e logs/fase4/10_mainCorrigida_*.log (GAP 4.16.1, Ryzen 7 5700G).</text>
+</svg>

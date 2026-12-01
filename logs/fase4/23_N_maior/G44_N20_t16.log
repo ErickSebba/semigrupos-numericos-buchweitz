@@ -1,0 +1,13 @@
+# Log de execução (C)
+comando:        scripts/rodar_c.sh logs/fase4/23_N_maior/G44_N20_t16.log 21600 arvore 44 20 16
+executavel:     bin/buchweitz.exe arvore 44 20 16
+data/hora:      2026-12-01 10:08:39 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+compilador:     gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0 (-O3 -mpopcnt -fopenmp -static)
+fonte sha256:   158f987dac8f5579
+tempo limite:   21600s
+situacao:       terminou com código 127
+codigo saida:   127
+tempo parede:   2982.44s
+
+================ SAÍDA ================

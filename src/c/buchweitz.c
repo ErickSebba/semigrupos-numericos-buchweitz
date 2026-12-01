@@ -4,7 +4,7 @@
  * Condição de Buchweitz: se S é de Weierstrass, com gênero g >= 2 e lacunas L,
  * então #nL <= (2n-1)(g-1) para todo n >= 2  (nL = somas de n lacunas, com repetição).
  *
- * Dois modos:
+ * Três modos:
  *
  *   buchweitz arvore <G> <N> [threads] [arquivo_violadores]
  *       Percorre a árvore de TODOS os semigrupos numéricos até o gênero G
@@ -14,6 +14,15 @@
  *       Memória O(G) por thread: nenhum semigrupo é guardado.
  *       Se arquivo_violadores for dado, grava "g m | lacunas | ns" de cada violador
  *       que NÃO falha em n = 2 (os que falham em n = 2 são só contados).
+ *
+ *   buchweitz exato <G> [threads]
+ *       Mesma árvore, mas testa TODOS os n >= 2 (não só n <= N), usando o Teorema 1
+ *       de Granville e Walker (2021): para n >= F - g + 1, #nL é afim em n.
+ *       Ver registra_exato() e docs/extras/D-verificacao-exata.md.
+ *
+ *   Nos modos arvore e exato, a variável de ambiente BUCH_KAPPA=<arquivo> grava a
+ *   tabela "g k quantidade" de gapsets de gênero g com maior salto k entre lacunas
+ *   consecutivas (#G_k(g), pure k-sparse gapsets; Almeida Filho e Bernardini 2022).
  *
  *   buchweitz lacunas <N>
  *       Lê da entrada padrão uma lista de lacunas por linha ("1 2 3 7") e imprime
@@ -122,20 +131,71 @@ static u64 testa(const int *gaps, int g, int m, int N, int *card_out) {
 typedef struct {
     unsigned char lac[CMAX + GMAX + 2]; /* lac[x]=1 se x é lacuna */
     int g, F, m;
+    int k;                              /* maior salto entre lacunas consecutivas */
 } Sgp;
 
 typedef struct {
     long long ng[GMAX + 1], nb2[GMAX + 1], nbate[GMAX + 1];
     long long porN[GMAX + 1][NMAX + 1];
+    long long kap[GMAX + 1][GMAX + 3];  /* kap[g][k] = gapsets de gênero g com maior salto k */
+    /* modo exato */
+    long long alem[GMAX + 1];        /* violações encontradas pela reta (n > n0+1)          */
+    long long falha_afim[GMAX + 1];  /* incremento != F-1 depois de n0 (não deve acontecer) */
+    long long infinito[GMAX + 1];    /* inclinação 0 com beta >= 1 (não deve acontecer)     */
+    int maxn[GMAX + 1];              /* maior n violado no gênero                           */
 } Contagens;
 
 static int G_alvo, N_alvo;
+static int modo_exato = 0;
 static FILE *fviol = NULL;
+
+/*
+ * Verificação EXATA (todos os n >= 2) de um semigrupo com g >= 3 e m >= 3.
+ * Granville & Walker (2021, Teorema 1), aplicado a A = L - 1 (0 e 1 em A, b = F-1,
+ * |A| = g): para n >= n0 = F - g + 1, nA = [0, bn] \ (bn - E(b - A)), pois E(A) = {}.
+ * Logo #nL = (F-1)n + const e beta(n) = #nL - (2n-1)(g-1) é linear com inclinação
+ * F - 2g + 1 <= 0. Basta calcular #nL até n0 + 1 e usar a reta depois disso.
+ * Para m = 2, Buch(S) = {} (Eliahou et al. 2023, prova do Teorema 3.3).
+ */
+static void registra_exato(const Sgp *S, Contagens *C, const int *gaps, int g) {
+    if (g < 3 || S->m < 3) return;
+    int n0 = S->F - g + 1;
+    int Nl = n0 + 1 < 3 ? 3 : n0 + 1;
+    int card[NMAX + 1];
+    cardinalidades(gaps, g, S->m, Nl, card);
+    int viol = 0, n2 = 0, maxn = 0;
+    for (int n = 2; n <= Nl; n++) {
+        long beta = (long)card[n] - (long)(2 * n - 1) * (g - 1);
+        if (beta >= 1) { viol = 1; C->porN[g][n]++; maxn = n; if (n == 2) n2 = 1; }
+    }
+    if (Nl - 1 >= n0 && card[Nl] - card[Nl - 1] != S->F - 1) C->falha_afim[g]++;
+    long s = S->F - 2L * g + 1;
+    long bN = (long)card[Nl] - (long)(2 * Nl - 1) * (g - 1);
+    if (bN >= 1) {
+        if (s >= 0) C->infinito[g]++;
+        else {
+            long c = bN - s * Nl;              /* beta(n) = s n + c para n >= n0 */
+            long nend = (c - 1) / (-s);        /* maior n com s n + c >= 1       */
+            if (nend > Nl) {
+                C->alem[g]++;
+                for (long n = Nl + 1; n <= nend && n <= NMAX; n++) C->porN[g][n]++;
+                if (nend > maxn) maxn = (int)nend;
+            }
+        }
+    }
+    if (viol || maxn) {
+        C->nbate[g]++;
+        if (n2) C->nb2[g]++;
+        if (maxn > C->maxn[g]) C->maxn[g] = maxn;
+    }
+}
 
 static void registra(const Sgp *S, Contagens *C) {
     int gaps[GMAX], g = 0;
     for (int x = 1; x <= S->F; x++) if (S->lac[x]) gaps[g++] = x;
     C->ng[S->g]++;
+    C->kap[S->g][S->k]++;
+    if (modo_exato) { registra_exato(S, C, gaps, g); return; }
     u64 v = testa(gaps, g, S->m, N_alvo, NULL);
     if (v) {
         C->nbate[S->g]++;
@@ -179,6 +239,7 @@ static void filhos(const Sgp *S, Contagens *C) {
         T.g = S->g + 1;
         T.F = x;
         T.m = (x == S->m) ? S->m + 1 : S->m;
+        T.k = (x - S->F > S->k) ? x - S->F : S->k;
         visita(&T, C);
     }
 }
@@ -205,6 +266,7 @@ static void visita_tarefas(Sgp S) {
         Sgp T = S;
         T.lac[x] = 1; T.g = S.g + 1; T.F = x;
         T.m = (x == S.m) ? S.m + 1 : S.m;
+        T.k = (x - S.F > S.k) ? x - S.F : S.k;
         if (T.g < corte_tarefas) {
 #pragma omp task firstprivate(T)
             visita_tarefas(T);
@@ -236,9 +298,11 @@ static int modo_arvore(int G, int N, int threads, const char *arq) {
     struct timespec t0, t1;
     clock_gettime(CLOCK_MONOTONIC, &t0);
     total->ng[0] = 1;
+    total->kap[0][0] = 1;   /* o conjunto vazio é pure 0-sparse (convenção) */
     if (G >= 1) {
         Sgp s1; memset(&s1, 0, sizeof s1);
         s1.lac[1] = 1; s1.g = 1; s1.F = 1; s1.m = 2;
+        s1.k = 1;   /* convenção de Almeida Filho e Bernardini: {1} é pure 1-sparse */
         /* gêneros < corte geram tarefas; padrão G-4 (medido em logs/fase4/21_threads:
            G=32, 16 threads: folga 14 -> 40 s, 10 -> 17 s, 6 -> 6,8 s, 4 -> 6,0 s, 2 -> 6,1 s),
            ajustável com a variável de ambiente BUCH_CORTE = G - corte */
@@ -259,6 +323,11 @@ static int modo_arvore(int G, int N, int threads, const char *arq) {
                 total->nb2[g] += loc[t].nb2[g];
                 total->nbate[g] += loc[t].nbate[g];
                 for (int n = 0; n <= N; n++) total->porN[g][n] += loc[t].porN[g][n];
+                for (int k = 0; k <= GMAX + 2; k++) total->kap[g][k] += loc[t].kap[g][k];
+                total->alem[g] += loc[t].alem[g];
+                total->falha_afim[g] += loc[t].falha_afim[g];
+                total->infinito[g] += loc[t].infinito[g];
+                if (loc[t].maxn[g] > total->maxn[g]) total->maxn[g] = loc[t].maxn[g];
             }
         free(loc);
     }
@@ -271,6 +340,19 @@ static int modo_arvore(int G, int N, int threads, const char *arq) {
            1,
 #endif
            seg);
+    if (modo_exato) {
+        printf("# modo exato: todos os n >= 2 (Granville-Walker 2021, Teo. 1; m = 2 por Eliahou et al. 2023)\n");
+        printf("# genero n_g falham_n2 falham_algum_n maior_n alem_de_n0+1 falha_afim infinito");
+        for (int n = 2; n <= N; n++) printf(" n=%d", n);
+        printf("\n");
+        for (int g = 0; g <= G; g++) {
+            printf("%d %lld %lld %lld %d %lld %lld %lld", g, total->ng[g], total->nb2[g],
+                   total->nbate[g], total->maxn[g], total->alem[g], total->falha_afim[g],
+                   total->infinito[g]);
+            for (int n = 2; n <= N; n++) printf(" %lld", total->porN[g][n]);
+            printf("\n");
+        }
+    } else {
     printf("# genero n_g falham_n2 falham_algum_n<=N");
     for (int n = 2; n <= N; n++) printf(" n=%d", n);
     printf("\n");
@@ -278,6 +360,18 @@ static int modo_arvore(int G, int N, int threads, const char *arq) {
         printf("%d %lld %lld %lld", g, total->ng[g], total->nb2[g], total->nbate[g]);
         for (int n = 2; n <= N; n++) printf(" %lld", total->porN[g][n]);
         printf("\n");
+    }
+    }
+    /* Tabela #G_k(g) (pure k-sparse gapsets, Almeida Filho e Bernardini 2022), se pedida:
+       variável de ambiente BUCH_KAPPA = arquivo de saída, linhas "g k quantidade". */
+    if (getenv("BUCH_KAPPA")) {
+        FILE *fk = fopen(getenv("BUCH_KAPPA"), "w");
+        if (!fk) { perror(getenv("BUCH_KAPPA")); return 2; }
+        fprintf(fk, "# genero maior_salto quantidade  (G=%d)\n", G);
+        for (int g = 0; g <= G; g++)
+            for (int k = 0; k <= GMAX + 2; k++)
+                if (total->kap[g][k]) fprintf(fk, "%d %d %lld\n", g, k, total->kap[g][k]);
+        fclose(fk);
     }
     if (fviol) fclose(fviol);
     free(total);
@@ -314,11 +408,19 @@ int main(int argc, char **argv) {
     if (argc >= 4 && strcmp(argv[1], "arvore") == 0)
         return modo_arvore(atoi(argv[2]), atoi(argv[3]),
                            argc >= 5 ? atoi(argv[4]) : 0, argc >= 6 ? argv[5] : NULL);
+    if (argc >= 3 && strcmp(argv[1], "exato") == 0) {
+        int G = atoi(argv[2]);
+        if (G > 60) { fprintf(stderr, "modo exato: G <= 60\n"); return 2; }
+        modo_exato = 1;
+        /* N = 20 só define quantas colunas n=2..20 são impressas; o cálculo é exato */
+        return modo_arvore(G, 20, argc >= 4 ? atoi(argv[3]) : 0, NULL);
+    }
     if (argc >= 3 && strcmp(argv[1], "lacunas") == 0)
         return modo_lacunas(atoi(argv[2]));
     fprintf(stderr,
             "uso:\n  %s arvore <G> <N> [threads] [arquivo_violadores]\n"
+            "  %s exato <G> [threads]   (todos os n >= 2; Granville-Walker 2021)\n"
             "  %s lacunas <N>   (lacunas pela entrada padrão, uma lista por linha)\n",
-            argv[0], argv[0]);
+            argv[0], argv[0], argv[0]);
     return 2;
 }
