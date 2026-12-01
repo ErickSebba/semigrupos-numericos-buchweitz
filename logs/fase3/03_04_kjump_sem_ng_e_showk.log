@@ -1,0 +1,82 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase3/03_04_kjump_sem_ng_e_showk.log 300 original/anotacoes/03_kjump_sem_ng.g original/anotacoes/04_showk.g experimentos/fase3/c04_showk10_11.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:01:34 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   300s
+situacao:       terminou normalmente
+codigo saida:   0
+tempo parede:   2.94s (inclui ~3s de inicialização do GAP)
+arquivos:       original/anotacoes/03_kjump_sem_ng.g original/anotacoes/04_showk.g experimentos/fase3/c04_showk10_11.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+kjump:= function (g)
+local i, j, ng, L, G, k, klist;
+klist := [];;
+L:= NumericalSemigroupsWithGenus(g);;
+ng:=Length(L);
+G:=List(L,Gaps);
+for i in [1..ng] do
+k:= G[i][2] - G[i][1];
+for j in [1..g-2] do
+if k <= G[i][j+2] - G[i][j+1] then
+k:= G[i][j+2] - G[i][j+1];
+fi;
+od;
+Add(klist, k);
+od;
+return klist;
+end;
+
+showk:= function (kj,g)
+local i, j, ng, contagem;
+contagem:= [];;
+ng:=Length(kj);
+for i in [1..g] do contagem[i]:= [0]; od;
+for i in [1..ng] do
+contagem[kj[i]]:= contagem[kj[i]] + [1];
+od;
+for i in [1..g] do
+Print(i , contagem[i]);
+Print("\n");
+od;
+end;
+
+q:=kjump(10);;
+showk(q,10);
+q:=kjump(11);;
+showk(q,11);
+
+QUIT;
+
+================ SAÍDA ================
+function( g ) ... end
+function( kj, g ) ... end
+1[ 1 ]
+2[ 27 ]
+3[ 51 ]
+4[ 49 ]
+5[ 34 ]
+6[ 22 ]
+7[ 12 ]
+8[ 5 ]
+9[ 2 ]
+10[ 1 ]
+1[ 1 ]
+2[ 38 ]
+3[ 78 ]
+4[ 87 ]
+5[ 57 ]
+6[ 40 ]
+7[ 22 ]
+8[ 12 ]
+9[ 5 ]
+10[ 2 ]
+11[ 1 ]

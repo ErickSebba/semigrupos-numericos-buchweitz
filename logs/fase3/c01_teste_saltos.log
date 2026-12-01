@@ -1,0 +1,20 @@
+# Log de execução (C)
+comando compilação: gcc -Wall -O0 -o 01_teste_saltos.exe original/c/01_teste_saltos.c
+data/hora: 2026-11-30 23:26:40 -0400
+compilador: gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0
+maquina: AMD Ryzen 7 5700G; 32 GB RAM; Windows 11 Pro
+entrada (stdin): <vazia>
+
+================ COMPILAÇÃO ================
+original/c/01_teste_saltos.c: In function 'main':
+original/c/01_teste_saltos.c:13:4: warning: 'aux' is used uninitialized [-Wuninitialized]
+   13 |    printf("%d",aux);
+      |    ^~~~~~~~~~~~~~~~
+original/c/01_teste_saltos.c:6:42: note: 'aux' was declared here
+    6 |    int vet[10]={1,2,3,4,5,8,9,10,16,30}, aux;
+      |                                          ^~~
+codigo compilacao: 0
+
+================ EXECUÇÃO ================
+-783919456
+codigo saida: 0 ; tempo: 0.181s

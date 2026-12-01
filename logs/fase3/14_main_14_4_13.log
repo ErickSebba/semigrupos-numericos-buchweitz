@@ -1,0 +1,90 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase3/14_main_14_4_13.log 3600 original/anotacoes/14_main_multiplicidade_nao_testada.g experimentos/fase3/c_main_14_4_13.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:13:26 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   3600s
+situacao:       terminou normalmente
+codigo saida:   0
+tempo parede:   4.24s (inclui ~3s de inicialização do GAP)
+arquivos:       original/anotacoes/14_main_multiplicidade_nao_testada.g experimentos/fase3/c_main_14_4_13.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+LoadPackage("numericalsgps");
+
+funcAuxiliar := function(SN, cardinalidade)
+if SN[2] = cardinalidade then
+return SN;
+else
+return fail; #fail é equivalente a NULL nesse caso
+fi;
+end;
+filtroDaMultiplicidade := function(S, multiplicidade)
+local i, resultado, vetResultado, tamS;
+vetResultado := [];;
+tamS := Length(S);
+for i in [1..tamS] do
+resultado := funcAuxiliar(S[i], multiplicidade);
+if resultado <> fail then
+Add(vetResultado, resultado);;
+fi;
+od;
+return vetResultado;
+end;
+
+somaDosElementos := function(gaps, n)
+local combinacoes, somas, tamanho;
+combinacoes := Tuples(gaps, n);;
+somas := List(combinacoes, Sum);;
+tamanho:= Length(Set(somas));;
+return tamanho;
+end;
+
+buchweitz := function(gaps, n, g)
+local i, tamanhosoma, SNBuchweitz;
+i := 2;
+SNBuchweitz := [];;
+for i in [2..n] do
+tamanhosoma := somaDosElementos(gaps, i);;
+if tamanhosoma > (2*i-1)*(g-1) then
+Add(SNBuchweitz, gaps);
+fi;
+od;
+return SNBuchweitz;
+end;
+
+main := function(g,n,multiplicidade)
+local ConjuntoGaps, j, resultado, S, vetSNBuchweitz, tamConGaps, SNfiltrados;
+vetSNBuchweitz := [];;
+SNfiltrados := [];;
+S := NumericalSemigroupsWithGenus(g);;
+SNfiltrados := filtroDaMultiplicidade(S, multiplicidade);;
+ConjuntoGaps := List(SNfiltrados,Gaps);
+tamConGaps := Length(ConjuntoGaps);
+for j in [1..tamConGaps] do
+resultado := buchweitz(ConjuntoGaps[j], n, g);
+Add(vetSNBuchweitz, resultado);
+od;
+
+Print(Set(vetSNBuchweitz));
+end;
+
+main(14,4,13);
+
+QUIT;
+
+================ SAÍDA ================
+true
+function( SN, cardinalidade ) ... end
+function( S, multiplicidade ) ... end
+function( gaps, n ) ... end
+function( gaps, n, g ) ... end
+function( g, n, multiplicidade ) ... end
+[ [  ] ]

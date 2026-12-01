@@ -1,0 +1,65 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase3/13_n_limitado_g16_n3.log 1800 original/anotacoes/13_buchweitz_n_limitado_testada.g experimentos/fase3/c_percorre16_3.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:02:24 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   1800s
+situacao:       terminou normalmente
+codigo saida:   0
+tempo parede:   12.40s (inclui ~3s de inicialização do GAP)
+arquivos:       original/anotacoes/13_buchweitz_n_limitado_testada.g experimentos/fase3/c_percorre16_3.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+LoadPackage("numericalsgps");
+
+somaDosElementos := function(gaps, n)
+local combinacoes, somas, tamanho;
+combinacoes := Tuples(gaps, n);;
+somas := List(combinacoes, Sum);;
+tamanho:= Length(Set(somas));;
+return tamanho;
+end;
+
+buchweitz := function(gaps, n, g)
+local i, tamanhosoma, SNBuchweitz;
+SNBuchweitz := [];;
+for i in [2..n] do
+tamanhosoma := somaDosElementos(gaps, i);;
+if tamanhosoma > (2*i-1)*(g-1) then
+Add(SNBuchweitz, gaps);
+fi;
+od;
+return SNBuchweitz;
+end;
+
+percorreTodasAsLacunas := function(g,n)
+local ConjuntoGaps, j, resultado, S, vetSNBuchweitz, tamConGaps;
+vetSNBuchweitz := [];;
+S := NumericalSemigroupsWithGenus(g);;
+ConjuntoGaps := List(S,Gaps);
+tamConGaps := Length(ConjuntoGaps);
+for j in [1..tamConGaps] do
+resultado := buchweitz(ConjuntoGaps[j], n, g);
+Add(vetSNBuchweitz, resultado);
+od;
+Print(Set(vetSNBuchweitz));
+end;
+
+percorreTodasAsLacunas(16,3);
+
+QUIT;
+
+================ SAÍDA ================
+true
+function( gaps, n ) ... end
+function( gaps, n, g ) ... end
+function( g, n ) ... end
+[ [  ], [ [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 19, 20, 23, 25 ] ], 
+  [ [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 19, 21, 24, 25 ] ] ]

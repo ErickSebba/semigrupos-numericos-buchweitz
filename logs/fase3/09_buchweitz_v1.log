@@ -1,0 +1,67 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase3/09_buchweitz_v1.log 120 original/anotacoes/09_buchweitz_v1_codigo_gap_erick.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:14:51 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   120s
+situacao:       terminou normalmente
+codigo saida:   0
+tempo parede:   2.70s (inclui ~3s de inicialização do GAP)
+arquivos:       original/anotacoes/09_buchweitz_v1_codigo_gap_erick.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+LoadPackage("numericalsgps");
+somaDosElementos := function(vetor, n)
+local combinacoes, somas, tamanho;
+combinações := Tuples(vetor, n);
+somas := List(combinacoes, Sum);
+Set(somas);
+tamanho:= Length(somas);
+return tamanho;
+end;
+S := NumericalSemigroup(2, 5);
+gaps := GapsOfNumericalSemigroup(S);
+
+buchweitz := function(gaps,n,g)
+local i, tamanhosoma;
+for i in [2..n] do
+tamanhosoma := somaDosElementos(gaps, i);;
+if tamanhosoma < [(2*i-1)*(g-1)] then
+return i;
+fi;
+od;
+return 0;
+end;
+L := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 19, 21, 24, 25];
+buchweitz(L,3,16);
+
+QUIT;
+
+================ SAÍDA ================
+true
+Syntax warning: Unbound global variable
+combinações := Tuples(vetor, n);
+^^^^^^^
+Syntax error: found an expression when a statement was expected
+combinações := Tuples(vetor, n);
+       ^
+<Numerical semigroup with 2 generators>
+[ 1, 3 ]
+Syntax warning: Unbound global variable
+tamanhosoma := somaDosElementos(gaps, i);;
+               ^^^^^^^^^^^^^^^^
+function( gaps, n, g ) ... end
+[ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 19, 21, 24, 25 ]
+Error, Variable: 'somaDosElementos' must have an assigned value
+*[1] tamanhosoma := somaDosElementos( gaps, i );
+   @ *stdin*:21
+<function "buchweitz">( <arguments> )
+ called from read-eval loop at *stdin*:29
+type 'quit;' to quit to outer loop

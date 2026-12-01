@@ -1,0 +1,152 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase3/08_SumsOfNGaps.log 120 original/anotacoes/08_SumsOfNGaps.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:01:54 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   120s
+situacao:       terminou normalmente
+codigo saida:   0
+tempo parede:   2.78s (inclui ~3s de inicialização do GAP)
+arquivos:       original/anotacoes/08_SumsOfNGaps.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+# Carregar a biblioteca NumericalSemigroups
+LoadPackage("numericalsgps");
+
+# Definir o semigrupo numérico S = <2, 5>
+S := NumericalSemigroup(2, 5);
+
+# Obter o conjunto de lacunas do semigrupo
+gaps := GapsOfNumericalSemigroup(S);
+
+# Função para encontrar todas as possíveis somas de n elementos do conjunto de lacunas
+SumsOfNGaps := function(gaps, n)
+
+   local sums, combinations, sum, i;
+   sums := [];
+
+   # Gerar todas as combinações de n elementos do conjunto de lacunas
+   combinations := Combinations(gaps, n);
+
+   # Calcular todas as somas de cada combinação
+   for sum in combinations do
+
+      AddSet(sums, Sum(sum));
+   od;
+
+   # Retornar o conjunto de somas
+   return Set(sums);
+end;
+
+# Variar n de 1 a 4 e exibir o conjunto de todas as somas de n elementos
+for n in [1..30] do
+
+   sums := SumsOfNGaps(gaps, n);
+   Print("Conjunto de todas as somas de ", n, " elementos do conjunto de lacunas do semigrupo S=<2,5>: ", sums, "\n");
+   Print("Número de elementos no conjunto das somas: ", Size(sums), "\n");
+od;
+
+QUIT;
+
+================ SAÍDA ================
+true
+<Numerical semigroup with 2 generators>
+[ 1, 3 ]
+function( gaps, n ) ... end
+Conjunto de todas as somas de 
+1 elementos do conjunto de lacunas do semigrupo S=<2,5>: [ 1, 3 ]
+Número de elementos no conjunto das somas: 2
+Conjunto de todas as somas de 
+2 elementos do conjunto de lacunas do semigrupo S=<2,5>: [ 4 ]
+Número de elementos no conjunto das somas: 1
+Conjunto de todas as somas de 
+3 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+4 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+5 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+6 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+7 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+8 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+9 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+10 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+11 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+12 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+13 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+14 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+15 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+16 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+17 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+18 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+19 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+20 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+21 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+22 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+23 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+24 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+25 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+26 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+27 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+28 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+29 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0
+Conjunto de todas as somas de 
+30 elementos do conjunto de lacunas do semigrupo S=<2,5>: [  ]
+Número de elementos no conjunto das somas: 0

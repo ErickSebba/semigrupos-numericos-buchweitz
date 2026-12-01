@@ -1,0 +1,68 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase3/07_contando_Ln.log 120 original/anotacoes/07_contando_Ln.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:01:49 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   120s
+situacao:       terminou normalmente
+codigo saida:   0
+tempo parede:   2.81s (inclui ~3s de inicialização do GAP)
+arquivos:       original/anotacoes/07_contando_Ln.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+# Carregar a biblioteca NumericalSemigroups
+LoadPackage("numericalsgps");
+# Definir o semigrupo numérico S = <2, 5>
+S := NumericalSemigroup(2, 5);
+
+# Obter o conjunto de lacunas do semigrupo
+gaps := GapsOfNumericalSemigroup(S);
+
+# Função para encontrar todas as possíveis somas de dois elementos do conjunto de lacunas
+SumOfGaps := function(gaps)
+
+   local sums, i, j;
+   sums := [];
+
+   # Calcular todas as somas de dois elementos do conjunto de lacunas
+   for i in [1..Length(gaps)] do
+
+      for j in [i..Length(gaps)] do
+          AddSet(sums, gaps[i] + gaps[j]);
+
+      od;
+   od;
+
+   # Retornar o conjunto de somas
+   return Set(sums);
+end;
+
+# Calcular o conjunto de todas as somas de dois elementos do conjunto de lacunas
+sums := SumOfGaps(gaps);
+
+# Contar o número de elementos no conjunto das somas
+numSums := Size(sums);
+
+# Exibir o conjunto das somas e a contagem de seus elementos
+Print("Conjunto de todas as somas de dois elementos do conjunto de lacunas do semigrupo S=<2,5>: ", sums, "\n");
+Print("Número de elementos no conjunto das somas: ", numSums, "\n");
+
+QUIT;
+
+================ SAÍDA ================
+true
+<Numerical semigroup with 2 generators>
+[ 1, 3 ]
+function( gaps ) ... end
+[ 2, 4, 6 ]
+3
+Conjunto de todas as somas de dois elementos do conjunto de lacunas do semigru\
+po S=<2,5>: [ 2, 4, 6 ]
+Número de elementos no conjunto das somas: 3

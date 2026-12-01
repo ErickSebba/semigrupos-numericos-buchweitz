@@ -1,0 +1,45 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase3/01_kjump_comentado.log 120 original/anotacoes/01_kjump_comentado.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:01:24 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   120s
+situacao:       terminou normalmente
+codigo saida:   0
+tempo parede:   2.77s (inclui ~3s de inicialização do GAP)
+arquivos:       original/anotacoes/01_kjump_comentado.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+LoadPackage("numericalsgps");
+
+kjump:= function (n,ng) #cria uma funcao e define seus parametros de entrada
+local i, j, L, G, k, klist; #cria todas as variaveis globais que vao ser utilizadas no codigo
+klist := [];; #define klits como uma lista(vetor)
+L:= NumericalSemigroupsWithGenus(n);; #cria todos os SGPS de genus n
+G:=List(L,Gaps); #cria todos os Gaps dos SGPS de L
+for i in [1..ng] do # cria uma estrutura de repeticao para mudar a linha da matriz G
+k:= G[i][2] - G[i][1]; #define k como a subitracao do primeiro termo pelo segundo
+for j in [1..n-2] do # cria uma estrutura de repeticao para mudar a coluna da matriz G
+if k <= G[i][j+2] - G[i][j+1] then #if para ver se a proxima soma e maior
+k:= G[i][j+2] - G[i][j+1]; #se for maior k tem esse valor
+fi; #fim do if
+od; #fim do segundo for do
+Add(klist, k); #adiciona k a lista klist
+od; #fim do primeiro for do
+return klist; #da um retorno para a funcao
+end; #fim da funcao
+kjump(5,12);
+
+QUIT;
+
+================ SAÍDA ================
+true
+function( n, ng ) ... end
+[ 1, 2, 3, 4, 5, 4, 2, 2, 3, 2, 3, 2 ]

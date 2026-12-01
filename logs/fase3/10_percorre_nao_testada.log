@@ -1,0 +1,75 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase3/10_percorre_nao_testada.log 120 original/anotacoes/10_percorreTodasAsLacunas_nao_testada.g experimentos/fase3/c10_percorre5.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:14:56 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   120s
+situacao:       terminou normalmente
+codigo saida:   0
+tempo parede:   2.57s (inclui ~3s de inicialização do GAP)
+arquivos:       original/anotacoes/10_percorreTodasAsLacunas_nao_testada.g experimentos/fase3/c10_percorre5.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+percorreTodasAsLacunas := function(g);
+local ConjuntoGaps, j, vetorTodosOsNs, resultado;
+vetorTodosOsNs := [];
+S := NumericalSemigroupsWithGenus(g);;
+ConjuntoGaps := List(S,Gaps);
+tamConGaps := Length(ConjuntoGaps);
+for j in [1..tamConGaps] do
+resultado := buchweitz(ConjuntoGaps, j, g);
+if resultado <> 0 then
+Add(vetorTodosOsNs, resultado);
+fi;
+od;
+end;
+
+percorreTodasAsLacunas(5);
+
+QUIT;
+
+================ SAÍDA ================
+Syntax error: while parsing a function: statement or 'end' expected
+local ConjuntoGaps, j, vetorTodosOsNs, resultado;
+^^^^^
+[  ]
+Error, Variable: 'g' must have a value
+not in any function at *stdin*:9
+Error, Variable: 'S' must have a value
+not in any function at *stdin*:10
+Error, Variable: 'ConjuntoGaps' must have a value
+not in any function at *stdin*:11
+Error, Variable: 'tamConGaps' must have an assigned value
+*[1] for j in [ 1 .. tamConGaps ] do
+    resultado := buchweitz( ConjuntoGaps, j, g );
+    if resultado <> 0 then
+        Add( vetorTodosOsNs, resultado );
+    fi;
+od;
+   @ *stdin*:17
+<function "unknown">( <arguments> )
+ called from read-eval loop at *stdin*:17
+type 'quit;' to quit to outer loop
+Syntax error: expression expected in *errin*:1
+end;
+^^^
+Syntax warning: Unbound global variable in *errin*:3
+percorreTodasAsLacunas(5);
+^^^^^^^^^^^^^^^^^^^^^^
+Error, Variable: 'percorreTodasAsLacunas' must have a value
+*[1] for j in [ 1 .. tamConGaps ] do
+    resultado := buchweitz( ConjuntoGaps, j, g );
+    if resultado <> 0 then
+        Add( vetorTodosOsNs, resultado );
+    fi;
+od;
+   @ *stdin*:17
+<function "unknown">( <arguments> )
+ called from read-eval loop at *errin*:3

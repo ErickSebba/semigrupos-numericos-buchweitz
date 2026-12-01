@@ -1,0 +1,81 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase3/12_sem_limite_de_n_g16.log 14400 original/anotacoes/12_buchweitz_sem_limite_de_n.g experimentos/fase3/c12_percorre16_semlimite.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:15:01 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   14400s
+situacao:       terminou normalmente; ERRO DE MEMÓRIA do GAP
+codigo saida:   0
+tempo parede:   239.16s (inclui ~3s de inicialização do GAP)
+arquivos:       original/anotacoes/12_buchweitz_sem_limite_de_n.g experimentos/fase3/c12_percorre16_semlimite.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+LoadPackage("numericalsgps");
+
+somaDosElementos := function(gaps, n)
+local combinacoes, somas, tamanho;
+combinacoes := Tuples(gaps, n);;
+somas := List(combinacoes, Sum);;
+tamanho:= Length(Set(somas));;
+return tamanho;
+end;
+
+buchweitz := function(gaps,g)
+local i, tamanhosoma, SNBuchweitz;
+i := 2;
+SNBuchweitz := [];;
+while true do
+tamanhosoma := somaDosElementos(gaps, i);;
+if tamanhosoma > (2*i - 1)*(g - 1) then
+Add(SNBuchweitz, gaps);;
+fi;
+i := i + 1;
+od;
+
+return SNBuchweitz;
+end;
+
+percorreTodasAsLacunas := function(g)
+local ConjuntoGaps, j, resultado, S, vetSNBuchweitz, tamConGaps;
+vetSNBuchweitz := [];;
+S := NumericalSemigroupsWithGenus(g);;
+ConjuntoGaps := List(S,Gaps);
+tamConGaps := Length(ConjuntoGaps);
+for j in [1..tamConGaps] do
+resultado := buchweitz(ConjuntoGaps[j], g);
+Add(vetSNBuchweitz, resultado);
+od;
+
+Print(Set(vetSNBuchweitz));
+end;
+
+percorreTodasAsLacunas(16);
+
+QUIT;
+
+================ SAÍDA ================
+true
+function( gaps, n ) ... end
+function( gaps, g ) ... end
+function( g ) ... end
+Error, reached the pre-set memory limit
+(change it with the -o command line option)
+*[1] tup[i] := l;
+   @ /opt/gap-4.16.1/lib/combinat.gi:962
+ [2] TuplesK( set, k, [  ], 1 )
+   @ /opt/gap-4.16.1/lib/combinat.gi:971
+ [3] Tuples( gaps, n )
+   @ *stdin*:10
+ [4] somaDosElementos( gaps, i )
+   @ *stdin*:21
+ [5] buchweitz( ConjuntoGaps[j], g )
+   @ *stdin*:38
+...  at *stdin*:45
+you can 'return;'

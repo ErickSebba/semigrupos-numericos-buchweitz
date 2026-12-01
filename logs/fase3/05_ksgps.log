@@ -1,0 +1,61 @@
+# Log de execução
+comando:        scripts/rodar_gap.sh logs/fase3/05_ksgps.log 120 original/anotacoes/05_ksgps.g
+executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
+data/hora:      2026-11-30 23:14:47 -0400
+maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
+versao NumericalSgps 1.4.0
+limite de memoria (-o) 2g
+tempo limite:   120s
+situacao:       terminou normalmente
+codigo saida:   0
+tempo parede:   2.53s (inclui ~3s de inicialização do GAP)
+arquivos:       original/anotacoes/05_ksgps.g
+
+================ ENTRADA ================
+Print("#versao GAP ", GAPInfo.Version, "\n");;
+LoadPackage("numericalsgps");;
+Print("#versao NumericalSgps ", GAPInfo.PackagesLoaded.numericalsgps[2], "\n");;
+Print("#limite de memoria (-o) ", GAPInfo.CommandLineOptions.o, "\n");;
+Print("#---- fim do preambulo ----\n");;
+LoadPackage("numericalsgps");
+ksgps:= function (g)
+local i, j, p, ng, L, G, k, klist, kgroup;
+klist := [];;
+kgroup:= [];;
+L:= NumericalSemigroupsWithGenus(n);;
+ng:=Length(L);
+G:=List(L,Gaps);
+for i in [1..ng] do
+k:= G[i][2] - G[i][1];
+for j in [1..n-2] do
+if k <= G[i][j+2] - G[i][j+1] then
+k:= G[i][j+2] - G[i][j+1];
+fi;
+od;
+Add(klist, k);
+od;
+for p in [1..ng] do
+if 3 * klist[p] = 2 * g then
+Print(G[p] , p);
+fi;
+od;
+end;
+ksgps(6);
+
+QUIT;
+
+================ SAÍDA ================
+true
+Syntax warning: Unbound global variable
+L:= NumericalSemigroupsWithGenus(n);;
+                                 ^
+Syntax warning: Unbound global variable
+for j in [1..n-2] do
+             ^
+function( g ) ... end
+Error, Variable: 'n' must have an assigned value
+*[1] L := NumericalSemigroupsWithGenus( n );
+   @ *stdin*:11
+<function "ksgps">( <arguments> )
+ called from read-eval loop at *stdin*:29
+type 'quit;' to quit to outer loop
