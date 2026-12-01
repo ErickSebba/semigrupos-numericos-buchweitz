@@ -88,6 +88,7 @@ Observações:
 | B | Maior salto entre lacunas (*pure κ-sparse gapsets*, do trabalho com o Téo): Tabela 3 de Almeida Filho e Bernardini estendida até g = 44, termos das sequências OEIS A348619 e A374773 e conferência das Questões 6.1 e 6.2 | [`docs/extras/B-maior-salto.md`](docs/extras/B-maior-salto.md) |
 | C | Família de semigrupos com conjunto de Buchweitz {3}, com demonstração | [`docs/extras/C-familia-so-n3.md`](docs/extras/C-familia-so-n3.md) |
 | D | Verificação exata para todo n, pelo teorema de Granville e Walker (2021) | [`docs/extras/D-verificacao-exata.md`](docs/extras/D-verificacao-exata.md) |
+| E | Busca de padrões com aprendizado de máquina clássico (fase 1): regras simples não separam os violadores; 24 padrões de lacunas que se repetem em 5 ou mais gêneros (candidatos a famílias); nenhum violador com profundidade q ≥ 6 até g = 32 | [`docs/extras/E-plano.md`](docs/extras/E-plano.md), [`docs/extras/E-padroes.md`](docs/extras/E-padroes.md) |
 
 Os extras ainda precisam ser revisados pelo orientador.
 

@@ -9,3 +9,8 @@ bin/
 # Logs gerados pelo menu (menu.bat) na máquina de quem usa
 logs/menu/
 logs/testes/menu/
+
+# Extra E: dados gerados (recriar com: bin/buchweitz.exe dados 32 experimentos/extras/E/dados_g32.csv)
+experimentos/extras/E/*.csv
+.venv/
+__pycache__/

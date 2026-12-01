@@ -15,10 +15,12 @@ if not exist bin\buchweitz.exe goto semexe
 set "BASH=C:\Program Files\Git\bin\bash.exe"
 if not exist "%BASH%" goto sembash
 set "BUCH_KAPPA=resultados/kappa_G%G%.txt"
+set "BUCH_PROF=resultados/profundidade_G%G%.txt"
 echo.
 echo  Verificacao exata ate o genero %G%.
 echo  Inicio: %date% %time%
-echo  Log: logs\extras\exato_G%G%.log    Tabela do maior salto: %BUCH_KAPPA%
+echo  Log: logs\extras\exato_G%G%.log
+echo  Tabelas: %BUCH_KAPPA% e %BUCH_PROF%
 echo.
 "%BASH%" scripts/rodar_c.sh logs/extras/exato_G%G%.log 36000 exato %G% 16
 echo.

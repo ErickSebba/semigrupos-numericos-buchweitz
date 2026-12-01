@@ -146,6 +146,8 @@ typedef struct {
     long long falha_afim[GMAX + 1];  /* incremento != F-1 depois de n0 (não deve acontecer) */
     long long infinito[GMAX + 1];    /* inclinação 0 com beta >= 1 (não deve acontecer)     */
     int maxn[GMAX + 1];              /* maior n violado no gênero                           */
+    long long nq[GMAX + 1][2 * GMAX + 3];  /* semigrupos por (g, profundidade q = ceil(c/m)) */
+    long long vq[GMAX + 1][2 * GMAX + 3];  /* violadores por (g, q)                          */
 } Contagens;
 
 static int G_alvo, N_alvo;
@@ -190,18 +192,84 @@ static void registra_exato(const Sgp *S, Contagens *C, const int *gaps, int g) {
         C->nbate[g]++;
         if (n2) C->nb2[g]++;
         if (maxn > C->maxn[g]) C->maxn[g] = maxn;
+        C->vq[g][(S->F + S->m) / S->m]++;   /* q = ceil((F+1)/m) */
     }
+}
+
+/* ---------------- modo dados (extra E) ----------------
+ * Uma linha CSV por semigrupo selecionado: TODOS os violadores e uma amostra fixa
+ * dos não violadores (fração BUCH_AMOSTRA, padrão 0,01), escolhida por um hash das
+ * lacunas -> a mesma amostra em qualquer execução, com qualquer número de threads.
+ * Rótulos exatos (todo n >= 2), pela mesma lógica de registra_exato().
+ */
+static FILE *fdados = NULL;
+static double taxa_amostra = 0.01;
+
+/* conjunto exato de n violados (bits até 63) e o maior n violado */
+static u64 exato_mascara(const int *gaps, int g, int m, int F, int *maxn) {
+    *maxn = 0;
+    if (g < 3 || m < 3) return 0;
+    int n0 = F - g + 1, Nl = n0 + 1 < 3 ? 3 : n0 + 1;
+    int card[NMAX + 1];
+    cardinalidades(gaps, g, m, Nl, card);
+    u64 v = 0;
+    for (int n = 2; n <= Nl; n++)
+        if ((long)card[n] - (long)(2 * n - 1) * (g - 1) >= 1) { v |= 1ULL << n; *maxn = n; }
+    long s = F - 2L * g + 1, bN = (long)card[Nl] - (long)(2 * Nl - 1) * (g - 1);
+    if (bN >= 1 && s < 0) {
+        long c = bN - s * Nl, nend = (c - 1) / (-s);
+        for (long n = Nl + 1; n <= nend && n <= 63; n++) v |= 1ULL << n;
+        if (nend > *maxn) *maxn = (int)nend;
+    }
+    return v;
+}
+
+static u64 hash_lacunas(const int *gaps, int g) {       /* FNV-1a */
+    u64 h = 1469598103934665603ULL;
+    for (int i = 0; i < g; i++) { h ^= (u64)gaps[i]; h *= 1099511628211ULL; }
+    return h;
+}
+
+static void registra_dados(const Sgp *S, const int *gaps, int g) {
+    int maxn;
+    u64 v = exato_mascara(gaps, g, S->m, S->F, &maxn);
+    u64 h = hash_lacunas(gaps, g);
+    if (!v && (double)(h % 1000000007ULL) / 1000000007.0 >= taxa_amostra) return;
+    /* características (fase 1: baratas) */
+    int c = S->F + 1, q = (c + S->m - 1) / S->m, acima = 0;
+    for (int i = 0; i < g; i++) if (gaps[i] > S->m) acima++;
+    int e = 0;                                   /* geradores mínimos: todos <= F + m */
+    for (int s = S->m; s <= S->F + S->m; s++) {
+        if (s <= S->F && S->lac[s]) continue;
+        int min = 1;
+        for (int a = S->m; a <= s / 2 && min; a++)
+            if (!(a <= S->F && S->lac[a]) && !((s - a) <= S->F && S->lac[s - a])) min = 0;
+        e += min;
+    }
+    char linha[2048]; int p = 0;
+    p += snprintf(linha + p, sizeof linha - p, "%d,%d,%d,%d,%d,%d,%d,%d,%d,%llu,%d,%d,%d,%d,\"",
+                  g, S->m, S->F, c, q, acima, S->k, e, (2 * S->m > S->F),
+                  (unsigned long long)h, v ? 1 : 0, (v & 4ULL) ? 1 : 0, (v && !(v & 4ULL)) ? 1 : 0, maxn);
+    for (int n = 2; n <= 63; n++) if (v >> n & 1ULL) p += snprintf(linha + p, sizeof linha - p, "%s%d", (p && linha[p-1] != '"') ? " " : "", n);
+    p += snprintf(linha + p, sizeof linha - p, "\",\"");
+    if (v) { int pri = 1; for (int i = 0; i < g; i++) if (gaps[i] > S->m) { p += snprintf(linha + p, sizeof linha - p, pri ? "%d" : " %d", gaps[i]); pri = 0; } }
+    p += snprintf(linha + p, sizeof linha - p, "\"\n");
+#pragma omp critical
+    fputs(linha, fdados);
 }
 
 static void registra(const Sgp *S, Contagens *C) {
     int gaps[GMAX], g = 0;
     for (int x = 1; x <= S->F; x++) if (S->lac[x]) gaps[g++] = x;
     C->ng[S->g]++;
+    if (S->g >= 1) C->nq[S->g][(S->F + S->m) / S->m]++;   /* q = ceil(c/m), c = F+1 */
     C->kap[S->g][S->k]++;
+    if (fdados) { registra_dados(S, gaps, g); return; }
     if (modo_exato) { registra_exato(S, C, gaps, g); return; }
     u64 v = testa(gaps, g, S->m, N_alvo, NULL);
     if (v) {
         C->nbate[S->g]++;
+        C->vq[S->g][(S->F + S->m) / S->m]++;
         if (v & 4ULL) C->nb2[S->g]++;
         for (int n = 2; n <= N_alvo; n++) if (v >> n & 1ULL) C->porN[S->g][n]++;
         /* grava só os violadores que PASSAM em n = 2 (os que falham em n = 2 são
@@ -335,6 +403,7 @@ static int modo_arvore(int G, int N, int threads, const char *arq) {
                 total->falha_afim[g] += loc[t].falha_afim[g];
                 total->infinito[g] += loc[t].infinito[g];
                 if (loc[t].maxn[g] > total->maxn[g]) total->maxn[g] = loc[t].maxn[g];
+                for (int q = 0; q < 2 * GMAX + 3; q++) { total->nq[g][q] += loc[t].nq[g][q]; total->vq[g][q] += loc[t].vq[g][q]; }
             }
         free(loc);
     }
@@ -371,6 +440,18 @@ static int modo_arvore(int G, int N, int threads, const char *arq) {
     }
     /* Tabela #G_k(g) (pure k-sparse gapsets, Almeida Filho e Bernardini 2022), se pedida:
        variável de ambiente BUCH_KAPPA = arquivo de saída, linhas "g k quantidade". */
+    /* Tabela por profundidade (extra E, Q5): BUCH_PROF = arquivo, linhas "g q semigrupos violadores" */
+    if (getenv("BUCH_PROF")) {
+        FILE *fp = fopen(getenv("BUCH_PROF"), "w");
+        if (!fp) { perror(getenv("BUCH_PROF")); return 2; }
+        fprintf(fp, "# genero profundidade semigrupos violadores  (G=%d, %s)\n", G,
+                modo_exato ? "exato: todo n" : "n <= N");
+        for (int g = 1; g <= G; g++)
+            for (int q = 0; q < 2 * GMAX + 3; q++)
+                if (total->nq[g][q])
+                    fprintf(fp, "%d %d %lld %lld\n", g, q, total->nq[g][q], total->vq[g][q]);
+        fclose(fp);
+    }
     if (getenv("BUCH_KAPPA")) {
         FILE *fk = fopen(getenv("BUCH_KAPPA"), "w");
         if (!fk) { perror(getenv("BUCH_KAPPA")); return 2; }
@@ -421,6 +502,17 @@ int main(int argc, char **argv) {
         modo_exato = 1;
         /* N = 20 só define quantas colunas n=2..20 são impressas; o cálculo é exato */
         return modo_arvore(G, 20, argc >= 4 ? atoi(argv[3]) : 0, NULL);
+    }
+    if (argc >= 4 && strcmp(argv[1], "dados") == 0) {
+        int G = atoi(argv[2]);
+        if (G > 60) { fprintf(stderr, "modo dados: G <= 60\n"); return 2; }
+        if (getenv("BUCH_AMOSTRA")) taxa_amostra = atof(getenv("BUCH_AMOSTRA"));
+        fdados = fopen(argv[3], "w");
+        if (!fdados) { perror(argv[3]); return 2; }
+        fprintf(fdados, "g,m,F,c,q,lacunas_acima_m,kappa,e,F_menor_2m,hash,viola,viola_n2,so_n3_ou_mais,maior_n,ns,acima_m\n");
+        int r = modo_arvore(G, 2, argc >= 5 ? atoi(argv[4]) : 0, NULL);
+        fclose(fdados);
+        return r;
     }
     if (argc >= 3 && strcmp(argv[1], "lacunas") == 0)
         return modo_lacunas(atoi(argv[2]));
