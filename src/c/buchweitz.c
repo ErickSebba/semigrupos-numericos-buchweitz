@@ -141,6 +141,7 @@ typedef struct {
     long long ng[GMAX + 1], nb2[GMAX + 1], nbate[GMAX + 1];
     long long porN[GMAX + 1][NMAX + 1];
     long long kap[GMAX + 1][GMAX + 3];  /* kap[g][k] = gapsets de gênero g com maior salto k */
+    long long vkap[GMAX + 1][GMAX + 3]; /* violadores de gênero g com maior salto k      */
     /* modo exato */
     long long alem[GMAX + 1];        /* violações encontradas pela reta (n > n0+1)          */
     long long falha_afim[GMAX + 1];  /* incremento != F-1 depois de n0 (não deve acontecer) */
@@ -193,6 +194,7 @@ static void registra_exato(const Sgp *S, Contagens *C, const int *gaps, int g) {
         if (n2) C->nb2[g]++;
         if (maxn > C->maxn[g]) C->maxn[g] = maxn;
         C->vq[g][(S->F + S->m) / S->m]++;   /* q = ceil((F+1)/m) */
+        C->vkap[g][S->k]++;
     }
 }
 
@@ -270,6 +272,7 @@ static void registra(const Sgp *S, Contagens *C) {
     if (v) {
         C->nbate[S->g]++;
         C->vq[S->g][(S->F + S->m) / S->m]++;
+        C->vkap[S->g][S->k]++;
         if (v & 4ULL) C->nb2[S->g]++;
         for (int n = 2; n <= N_alvo; n++) if (v >> n & 1ULL) C->porN[S->g][n]++;
         /* grava só os violadores que PASSAM em n = 2 (os que falham em n = 2 são
@@ -398,7 +401,7 @@ static int modo_arvore(int G, int N, int threads, const char *arq) {
                 total->nb2[g] += loc[t].nb2[g];
                 total->nbate[g] += loc[t].nbate[g];
                 for (int n = 0; n <= N; n++) total->porN[g][n] += loc[t].porN[g][n];
-                for (int k = 0; k <= GMAX + 2; k++) total->kap[g][k] += loc[t].kap[g][k];
+                for (int k = 0; k <= GMAX + 2; k++) { total->kap[g][k] += loc[t].kap[g][k]; total->vkap[g][k] += loc[t].vkap[g][k]; }
                 total->alem[g] += loc[t].alem[g];
                 total->falha_afim[g] += loc[t].falha_afim[g];
                 total->infinito[g] += loc[t].infinito[g];
@@ -455,10 +458,11 @@ static int modo_arvore(int G, int N, int threads, const char *arq) {
     if (getenv("BUCH_KAPPA")) {
         FILE *fk = fopen(getenv("BUCH_KAPPA"), "w");
         if (!fk) { perror(getenv("BUCH_KAPPA")); return 2; }
-        fprintf(fk, "# genero maior_salto quantidade  (G=%d)\n", G);
+        fprintf(fk, "# genero maior_salto quantidade violadores  (G=%d)\n", G);
         for (int g = 0; g <= G; g++)
             for (int k = 0; k <= GMAX + 2; k++)
-                if (total->kap[g][k]) fprintf(fk, "%d %d %lld\n", g, k, total->kap[g][k]);
+                if (total->kap[g][k])
+                    fprintf(fk, "%d %d %lld %lld\n", g, k, total->kap[g][k], total->vkap[g][k]);
         fclose(fk);
     }
     if (fviol) fclose(fviol);
