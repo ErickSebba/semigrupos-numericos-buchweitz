@@ -71,6 +71,6 @@ grep -q "reached the pre-set memory limit" "$SAIDA" && SIT="$SIT; ERRO DE MEMÓR
   echo
   echo "================ SAÍDA ================"
   sed -e '1,/^#---- fim do preambulo ----$/d' -e 's/\x1b\[[0-9;]*m//g' "$SAIDA"
-} > "$LOG"
+} | sed -E "s#/Users/[^/ ]+/#/Users/usuario/#g" > "$LOG"   # nome de usuário genérico nos caminhos
 rm -f "$ENTRADA" "$SAIDA"
 echo "[$SIT] ${DUR}s -> $LOG"

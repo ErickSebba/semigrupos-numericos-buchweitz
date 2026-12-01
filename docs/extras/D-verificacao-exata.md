@@ -46,7 +46,11 @@ Para cada semigrupo, o modo `exato` (`bin/buchweitz.exe exato G`) também verifi
 ## Resultados
 
 - **g ≤ 30** (teste inicial): as contagens exatas são **iguais** às de n ≤ 10, com `falha_afim` = 0, `infinito` = 0 e nenhuma violação além de n₀ + 1.
-- **g ≤ 44:** em andamento (`logs/extras/exato_G44.log`).
+- **g ≤ 44** (`logs/extras/exato_G44.log`; 3 h 24 min com 16 threads; ≈1,4 · 10¹⁰ semigrupos):
+  - as contagens exatas, para todo n ≥ 2, são **idênticas** às de n ≤ 10 em todos os gêneros;
+  - `falha_afim` = 0, `infinito` = 0 e nenhuma violação depois de n₀ + 1;
+  - portanto, **nenhum semigrupo de gênero ≤ 44 viola a condição só em n ≥ 11**, e o maior n violado até g = 44 é 10.
+  - Tabela completa: `docs/resultados.md`.
 
 A varredura com N = 20 (`logs/fase4/23_N_maior/G44_N20_t16.log`) foi **interrompida de propósito** depois de 50 min, sem resultado: o modo exato responde a pergunta para **todos** os n, e não só para n ≤ 20, com custo estimado menor (≈2,2× o de n ≤ 10, medido em g ≤ 30; o de n ≤ 20 cresceria com N²).
 

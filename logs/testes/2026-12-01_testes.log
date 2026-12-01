@@ -1,4 +1,4 @@
-# Testes — 2026-12-01 09:26:18 -0400
+# Testes — 2026-12-01 16:43:53 -0400
 == 1. Compilação do C
   ok    gcc (gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0)
 == 2. Testes do C
@@ -6,6 +6,8 @@
   ok    n_g, g=16..25 (Komeda/Kaplan-Ye)
   ok    NB2(g), g=16..25 (Komeda/Kaplan-Ye)
   ok    1 thread = 8 threads (g<=20, N=6)
+  ok    modo exato = n<=10 para g<=25, sem falha do teorema de Granville-Walker
+  ok    maior salto, g=19 (Tabela 3 de Almeida Filho e Bernardini)
 == 3. Testes do GAP (tests/buchweitz.tst)
   ok    Test(buchweitz.tst) — detalhes em logs/testes/gap_test.log
 == Resultado: 0 falha(s)

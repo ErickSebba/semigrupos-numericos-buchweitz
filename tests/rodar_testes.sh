@@ -37,6 +37,14 @@ nb2="$(echo "$arv" | awk '$1>=16{printf "%s ", $3}')"
 um="$(./bin/buchweitz.exe arvore 20 6 1 | tr -d '\r' | grep -v '^#')"
 muitos="$(./bin/buchweitz.exe arvore 20 6 8 | tr -d '\r' | grep -v '^#')"
 [ "$um" = "$muitos" ] && ok "1 thread = 8 threads (g<=20, N=6)" || erro "resultado depende do número de threads"
+# modo exato (todos os n) deve dar as mesmas contagens que n <= 10 para g <= 25 (docs/extras/D)
+exa="$(./bin/buchweitz.exe exato 25 | tr -d '\r' | grep -v '^#' | awk '{print $1, $2, $3, $4, $7, $8}')"
+n10="$(./bin/buchweitz.exe arvore 25 10 | tr -d '\r' | grep -v '^#' | awk '{print $1, $2, $3, $4, 0, 0}')"
+[ "$exa" = "$n10" ] && ok "modo exato = n<=10 para g<=25, sem falha do teorema de Granville-Walker" || erro "modo exato difere de n<=10"
+# tabela do maior salto: linha g = 19 da Tabela 3 de Almeida Filho e Bernardini (2022)
+K="$(mktemp)"; BUCH_KAPPA="$K" ./bin/buchweitz.exe arvore 19 2 > /dev/null
+k19="$(tr -d '\r' < "$K" | awk '$1==19 {printf "%s ", $3}')"; rm -f "$K"
+[ "$k19" = "1 413 2448 4464 4232 3636 2434 1810 1124 804 480 331 167 70 30 12 5 2 1 " ] && ok "maior salto, g=19 (Tabela 3 de Almeida Filho e Bernardini)" || erro "maior salto g=19: $k19"
 
 echo "== 3. Testes do GAP (tests/buchweitz.tst)"
 if ! ls -d "$(cygpath -u "${GAP_ROOT_WIN:-$(ls -d "C:/Program Files"/GAP-* 2>/dev/null | sort -V | tail -1)}" 2>/dev/null)"/runtime/opt/gap-* >/dev/null 2>&1; then

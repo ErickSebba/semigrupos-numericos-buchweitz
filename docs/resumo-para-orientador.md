@@ -22,9 +22,9 @@ Para os gêneros maiores, o gargalo passou a ser a lista de semigrupos que *Nume
 
 ## Resultados
 
-Foram testados todos os semigrupos de gênero até 44, cerca de 14 bilhões, para n ≤ 10, em 51 minutos num computador de mesa com 16 *threads*. As contagens n_g coincidem com a sequência A007323 da OEIS em todos os gêneros. O número de semigrupos que violam a condição em n = 2 coincide com a tabela de Komeda (1998), reproduzida por Kaplan e Ye (2013), para g = 16 a 25.
+Foram testados todos os semigrupos de gênero até 44, cerca de 14 bilhões. Com n ≤ 10, a varredura levou 51 minutos num computador de mesa com 16 *threads*. Com a verificação exata para todo n ≥ 2, descrita adiante, levou 3 h 24 min. As contagens n_g coincidem com a sequência A007323 da OEIS em todos os gêneros. O número de semigrupos que violam a condição em n = 2 coincide com a tabela de Komeda (1998), reproduzida por Kaplan e Ye (2013), para g = 16 a 25.
 
-| g | n_g | violam em n = 2 | violam em algum n ≤ 10 | violam só em n ≥ 3 | maior n violado |
+| g | n_g | violam em n = 2 | violam (algum n) | violam só em n ≥ 3 | maior n violado |
 |---|---|---|---|---|---|
 | 19 | 22 464 | 31 | 32 | 1 | 3 |
 | 25 | 467 224 | 1 944 | 1 973 | 29 | 5 |
@@ -35,19 +35,27 @@ Foram testados todos os semigrupos de gênero até 44, cerca de 14 bilhões, par
 
 Os dados mostram ainda dois comportamentos:
 
-- **Exemplo de gênero 19.** O semigrupo ⟨16, …, 25, 28, 29⟩ é o menor encontrado que satisfaz a condição em n = 2 e a viola em n = 3. Nele, #2L = 54 iguala o limite 3·18, e #3L = 91 supera 5·18 = 90. Esse cálculo foi conferido por força bruta com a função original. Nos gêneros 19 a 21, os casos desse tipo formam a família L = [1, m − 1] ∪ {2m − 6, 2m − 5, 2m − 2, 2m − 1}. Ela não aparece nas fontes consultadas, mas o artigo de Komeda não foi lido diretamente.
+- **Exemplo de gênero 19.** O semigrupo ⟨16, …, 25, 28, 29⟩ é o menor encontrado que satisfaz a condição em n = 2 e a viola em n = 3. Nele, #2L = 54 iguala o limite 3·18, e #3L = 91 supera 5·18 = 90. Esse cálculo foi conferido por força bruta com a função original.
 - **O maior n violado.** Ele cresce lentamente com o gênero: n = 7 aparece em g = 30, n = 8 em g = 34, n = 9 em g = 37 e n = 10 em g = 41.
 
-Por fim, o tempo de execução foi previsto a partir da complexidade das funções antes de cada execução longa, e as medições serviram para confirmar essas previsões. O erro ficou entre −18% e +11%. A análise também indicou corretamente em que n o código original estoura a memória.
+O tempo de execução foi previsto a partir da complexidade das funções antes de cada execução longa, e as medições serviram para confirmar essas previsões. O erro ficou entre −18% e +11%. A análise também indicou corretamente em que n o código original estoura a memória.
+
+## Resultados adicionais (a revisar)
+
+Além do escopo da IC, foram obtidos três resultados que dependem da revisão do orientador:
+
+- **Verificação exata.** A partir de n = F − g + 1, o Teorema 1 de Granville e Walker (2021) garante que #nL cresce de forma afim. Então a diferença #nL − (2n − 1)(g − 1) vira uma reta descendente, e basta testar até n = F − g + 2. Com isso, as contagens da tabela acima valem para **todo** n. Nenhum semigrupo de gênero até 44 viola a condição apenas em n ≥ 11.
+- **Família com conjunto de Buchweitz {3}.** O exemplo de gênero 19 é o primeiro da família L_m = [1, m − 1] ∪ {2m − 6, 2m − 5, 2m − 2, 2m − 1}. Foi demonstrado que, para todo m ≥ 16, a condição falha exatamente em n = 3, e que para 7 ≤ m ≤ 15 ela não falha. A família não aparece nas fontes consultadas.
+- **Maior salto entre lacunas.** As funções *kjump* e *showk*, escritas com o Téo, calculam a Tabela 3 de Almeida Filho e Bernardini (2022). O programa em C estendeu essa tabela até g = 44. Com ela, foram calculados termos de A348619 (n = 10 a 14) e de A374773 (n = 8 a 14) que não estavam na OEIS em dezembro de 2026, e foi conferido o teorema de Almeida Filho e Vieira até n = 14. As desigualdades que as Questões 6.1 e 6.2 exigiriam não falharam em nenhum dos 946 pares testados.
 
 ## Limitações e próximos passos
 
-A ausência de violação até um n máximo não garante que um semigrupo seja de Weierstrass, nem que ele satisfaça a condição para todo n. Eliahou et al. (2023) provam que o conjunto dos n violados é finito para g ≥ 2, mas não dão uma cota explícita. Como já há violações em n = 10 para g ≥ 41, a contagem "algum n ≤ 10" é apenas um limite inferior nesses gêneros. Para g ≤ 36, uma verificação com n ≤ 30 não alterou nenhuma contagem.
+A condição de Buchweitz é apenas necessária. Satisfazê-la não garante que o semigrupo seja de Weierstrass. Além disso, a verificação exata e a demonstração da família precisam ser conferidas por um especialista antes de serem citadas.
 
 Ficam como possíveis continuações três frentes:
 
-- **Cota para n**: obter, para cada semigrupo, o ponto a partir do qual #nL passa a crescer linearmente, de modo a tornar a verificação completa.
-- **Família de gênero 19**: estudar se ela viola a condição apenas em n = 3 para todo m ≥ 16.
-- **Gêneros maiores**: estender a varredura além de g = 44.
+- **Gêneros maiores**: pela previsão, g = 46 leva cerca de 2,5 h com n ≤ 10, e g = 48 cerca de 7 h.
+- **Maior n violado**: entender como ele cresce com o gênero.
+- **Outras famílias**: procurar famílias com conjunto de Buchweitz {k} para outros valores de k, o que se relaciona à Questão 4.3 de Eliahou et al. (2023).
 
 O código, os registros e a documentação estão no repositório do projeto. Os arquivos *README* e *docs/* explicam como reproduzir cada resultado.

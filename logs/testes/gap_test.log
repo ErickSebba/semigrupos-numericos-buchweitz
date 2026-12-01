@@ -1,15 +1,15 @@
 # Log de execução
-comando:        scripts/rodar_gap.sh logs/testes/gap_test.log 1800 src/buchweitz.g src/saltos.g src/ponte_c.g /tmp/tmp.yxhLWt1dFW.g
+comando:        scripts/rodar_gap.sh logs/testes/gap_test.log 1800 src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g /tmp/tmp.Rl581LY38C.g
 executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
-data/hora:      2026-12-01 09:26:20 -0400
+data/hora:      2026-12-01 16:43:56 -0400
 maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
 versao NumericalSgps 1.4.0
 limite de memoria (-o) 2g
 tempo limite:   1800s
 situacao:       terminou normalmente
 codigo saida:   0
-tempo parede:   4.40s (inclui ~3s de inicialização do GAP)
-arquivos:       src/buchweitz.g src/saltos.g src/ponte_c.g /tmp/tmp.yxhLWt1dFW.g
+tempo parede:   3.91s (inclui ~3s de inicialização do GAP)
+arquivos:       src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g /tmp/tmp.Rl581LY38C.g
 
 ================ ENTRADA ================
 Print("#versao GAP ", GAPInfo.Version, "\n");;
@@ -246,7 +246,7 @@ end;
 
 # ConjuntoDeBuchweitzEmC(listaDeGapsets, N)
 #   Para cada conjunto de lacunas devolve rec(card := [#1L..#NL], ns := [...]).
-#   Mesmo resultado de CardinalidadesDasSomas/ConjuntoDeBuchweitz (src/buchweitz.g),
+#   Mesmo resultado de CardinalidadesDasSomas/ConjuntoDeBuchweitz (src/gap/buchweitz.g),
 #   calculado em C.
 ConjuntoDeBuchweitzEmC := function(gapsets, N)
     local entrada, saida, linhas, res, l, partes;

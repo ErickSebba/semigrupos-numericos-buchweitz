@@ -31,6 +31,6 @@ case $CODIGO in 0) SIT="terminou normalmente";; 124) SIT="INTERROMPIDO pelo temp
   echo
   echo "================ SAÍDA ================"
   tr -d '\r' < "$SAIDA"
-} > "$LOG"
+} | sed -E "s#/Users/[^/ ]+/#/Users/usuario/#g" > "$LOG"   # nome de usuário genérico nos caminhos
 rm -f "$SAIDA"
 echo "[$SIT] ${DUR}s -> $LOG"

@@ -51,7 +51,7 @@ O código da época está em [`original/`](original/), recuperado do texto dos r
    | `main(16,6,13)` | 2 h 46 min, no limite de 2 GB | 0,22 s |
    | `main(16,7,13)` | erro de memória | 0,25 s |
 
-3. **Gêneros maiores.** Um programa em C percorre a árvore de todos os semigrupos sem guardá-los na memória, em paralelo. O GAP pode chamar esse programa (`src/gap/ponte_c.g`). Todos os semigrupos com g ≤ 44 (≈14 bilhões) foram testados em 51 min.
+3. **Gêneros maiores.** Um programa em C percorre a árvore de todos os semigrupos sem guardá-los na memória, em paralelo. O GAP pode chamar esse programa (`src/gap/ponte_c.g`). Todos os semigrupos com g ≤ 44 (≈14 bilhões) foram testados em 51 min para n ≤ 10 e, de forma exata para todo n, em 3 h 24 min.
 4. **Outras correções.** São 16 problemas no total, cada um com motivo e comparação antes × depois, em [`docs/comparacao.md`](docs/comparacao.md). Entre eles: saída repetida, filtro de uma única multiplicidade, `ksgps` com variável inexistente e `SumsOfNGaps` sem repetição.
 5. **Testes e previsão de tempo.** Os testes rodam com um único comando. O tempo foi previsto pela complexidade antes de cada execução longa, com erro entre −18% e +11% ([`docs/complexidade.md`](docs/complexidade.md)).
 
@@ -61,9 +61,9 @@ A tabela completa está em [`docs/resultados.md`](docs/resultados.md). Conferên
 - **n_g:** idêntico à OEIS A007323 para todo g ≤ 44;
 - **NB₂(g):** idêntico à tabela de Komeda (1998), citada por Kaplan e Ye (2013), para g = 16…25.
 
-Seleção da tabela (N = 10):
+Seleção da tabela. A verificação é **exata**: vale para todo n ≥ 2, e não só até um N fixo ([extra D](docs/extras/D-verificacao-exata.md)).
 
-| g | n_g | violam em n = 2 | violam em algum n ≤ 10 | violam só em n ≥ 3 | maior n violado |
+| g | n_g | violam em n = 2 | violam (algum n) | violam só em n ≥ 3 | maior n violado |
 |---|---|---|---|---|---|
 | 16 | 4 806 | 2 | 2 | 0 | 2 |
 | 19 | 22 464 | 31 | 32 | 1 | 3 |
@@ -76,9 +76,20 @@ Seleção da tabela (N = 10):
 
 Observações:
 
-- **O menor semigrupo que passa em n = 2 e falha em n = 3** tem gênero 19: S = ⟨16, …, 25, 28, 29⟩, com #2L = 54 = 3·18 e #3L = 91 > 5·18. Foi conferido com a função original, por força bruta.
-- **O maior n violado cresce devagar com o gênero.** Ele chega a n = 10 em g = 41. Por isso, para g ≥ 41 a contagem "algum n ≤ 10" é só um limite inferior. Com N = 30 até g = 36, nada muda.
-- **Não violar até N não prova que S é de Weierstrass.** A literatura consultada prova que o conjunto dos n violados é finito, mas não dá uma cota explícita para n ([`docs/em-aberto.md`](docs/em-aberto.md)).
+- **O menor semigrupo que passa em n = 2 e falha em n = 3** tem gênero 19: S = ⟨16, …, 25, 28, 29⟩, com #2L = 54 = 3·18 e #3L = 91 > 5·18. Foi conferido com a função original, por força bruta. Ele é o primeiro de uma família infinita cujo conjunto de Buchweitz é exatamente {3} ([extra C](docs/extras/C-familia-so-n3.md), com demonstração).
+- **O maior n violado cresce devagar com o gênero:** n = 7 aparece em g = 30, n = 9 em g = 37 e n = 10 em g = 41. Mesmo assim, nenhum semigrupo de gênero ≤ 44 viola a condição **só** em n ≥ 11.
+- **Satisfazer a condição não prova que S é de Weierstrass:** ela é só uma condição necessária ([`docs/em-aberto.md`](docs/em-aberto.md)).
+
+## Extras (além do escopo da IC)
+
+| | Assunto | Onde |
+|---|---|---|
+| A | Figuras geradas direto dos logs | [`resultados/figuras/`](resultados/figuras/) |
+| B | Maior salto entre lacunas (*pure κ-sparse gapsets*, do trabalho com o Téo): Tabela 3 de Almeida Filho e Bernardini estendida até g = 44, termos das sequências OEIS A348619 e A374773 e conferência das Questões 6.1 e 6.2 | [`docs/extras/B-maior-salto.md`](docs/extras/B-maior-salto.md) |
+| C | Família de semigrupos com conjunto de Buchweitz {3}, com demonstração | [`docs/extras/C-familia-so-n3.md`](docs/extras/C-familia-so-n3.md) |
+| D | Verificação exata para todo n, pelo teorema de Granville e Walker (2021) | [`docs/extras/D-verificacao-exata.md`](docs/extras/D-verificacao-exata.md) |
+
+Os extras ainda precisam ser revisados pelo orientador.
 
 ## Como rodar
 

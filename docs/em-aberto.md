@@ -1,19 +1,19 @@
 # O que ainda está em aberto
 
-## 1. Até que n é preciso testar?
+## 1. Até que n é preciso testar? (resolvido para cada semigrupo; ver extra D)
 
-O programa testa n = 2, …, N. Encontrar uma violação **prova** que S não é de Weierstrass. Não encontrar nenhuma até N **não prova nada**.
+O programa da fase 4 testava n = 2, …, N. Não encontrar violação até N não prova nada, e a partir de g = 41 já havia violações em n = 10 = N.
 
-- Eliahou et al. (Teorema 3.3) provam que Buch(S) é finito para g ≥ 2, mas a prova não dá uma cota explícita para n. Kaplan e Ye (2013) também não dão.
-- Nos dados desta revisão (todos os semigrupos com g ≤ 44, N = 10; `docs/resultados.md`), o maior n violado **cresce devagar com o gênero**. As primeiras violações em cada n aparecem em:
+- **Resolvido nesta revisão** ([extra D](extras/D-verificacao-exata.md)): pelo Teorema 1 de Granville e Walker (2021), para n ≥ F − g + 1 a diferença β(n) = #nL − (2n−1)(g−1) é uma reta de inclinação F − 2g + 1 ≤ 0. Logo, basta testar até n = F − g + 2, que é no máximo g + 1, para saber o conjunto de Buchweitz **inteiro** de cada semigrupo. A verificação exata de todos os semigrupos com g ≤ 44 deu as mesmas contagens do teste com n ≤ 10.
+- **Ainda em aberto:**
+  - O argumento precisa ser revisado por um especialista antes de ser citado como prova.
+  - Não se sabe como o maior n violado cresce com g. Os dados mostram crescimento lento:
 
-  | n | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-  |---|---|---|---|---|---|---|---|---|
-  | menor g | 19 | 22 | 24 | 28 | 30 | 34 | 37 | 41 |
+    | n | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+    |---|---|---|---|---|---|---|---|---|
+    | menor g | 19 | 22 | 24 | 28 | 30 | 34 | 37 | 41 |
 
-  A partir de g = 41 já há violações em n = 10, o maior n testado. Portanto, para g ≥ 41 é bem possível que existam semigrupos que só violam em n ≥ 11 e que não foram contados.
-- **Conferência com N = 30** (`logs/fase4/23_N_maior/G36_N30_t16.log`, 268 s): para todo g ≤ 36, as contagens são idênticas às de N = 10, e não há nenhuma violação com 10 ≤ n ≤ 30. Para refazer a conferência em g ≤ 44 com N = 20 ou 30, a estimativa é de 3 a 5 vezes o tempo de N = 10, ou seja, umas 3 a 4 h.
-- **Caminho possível:** Eliahou et al. mostram que, para n grande, |nL| = (F − 1)n + b, com b ≤ 1 (Cor. 2.2, quando {1,2} ⊆ L). Disso sai que β(n) = |nL| − (2n−1)(g−1) fica, para n grande, linear em n, com inclinação F − 2g + 1 ≤ 0. Se for possível detectar computacionalmente quando |nL| já entrou nesse regime, a verificação passa a ser completa para cada S. A cota de Nathanson citada por eles, n ≥ (g−2)(F−2)(F−1), é grande demais para usar em todos os semigrupos.
+  - Eliahou et al. (Prop. 3.7) constroem semigrupos em que o maior n violado cresce com k. A pergunta seria qual é o maior n possível para cada g.
 
 ## 2. Família que falha só em n = 3
 
@@ -22,8 +22,10 @@ Os únicos semigrupos com g ≤ 21 que passam em n = 2 e falham em algum n ≤ 1
   L = [1, m−1] ∪ {2m−6, 2m−5, 2m−2, 2m−1},  com m = 16, 17, 18 (g = 19, 20, 21).
 
 Em todos eles, Buch ∩ [2, 10] = {3}.
-- Fica em aberto se isso vale para todo m ≥ 16 e se há uma prova curta. Ela pode seguir o modelo da Prop. 3.5 de Eliahou et al., que trata de uma família parecida, {2m−7, 2m−6, 2m−2, 2m−1}.
-- Esta família não aparece nas fontes consultadas (Kaplan e Ye; Eliahou et al.). Isso **não** quer dizer que seja inédita: o artigo de Komeda (1998) não foi lido diretamente.
+- **Demonstrado nesta revisão** ([extra C](extras/C-familia-so-n3.md)): para todo m ≥ 16, Buch(S_m) = {3}; para 7 ≤ m ≤ 15, Buch(S_m) = ∅. A demonstração ainda precisa ser revisada pelo orientador.
+- **Ainda em aberto:**
+  - Esta família não aparece nas fontes consultadas (Kaplan e Ye; Eliahou et al.). Isso **não** quer dizer que seja inédita: o artigo de Komeda (1998) não foi lido diretamente.
+  - Existem outras famílias infinitas com Buch = {3}, ou com Buch = {k} para outros k? Isso se liga à Questão 4.3 de Eliahou et al., sobre quais conjuntos são conjuntos de Buchweitz.
 
 ## 3. Referências a confirmar
 

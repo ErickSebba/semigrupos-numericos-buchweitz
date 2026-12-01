@@ -21,7 +21,7 @@ Os logs "antes" estão em `logs/fase3/` (código de `original/`, sem alteração
 | P13 | C: `aux` usado sem valor inicial (c/01) | Imprime lixo (`-783919456`) | substituído por `src/c/buchweitz.c` | — |
 | P14 | C: `somarecursiva` não remove somas repetidas; vetor fixo de 10000 posições (c/02) | Não calcula #nL; estoura com vetores maiores | vetor de bits de tamanho N·F | — |
 | P15 | `NumericalSemigroupsWithGenus(g)` monta a lista inteira de semigrupos | Para g grande, a lista não cabe na memória (n_40 ≈ 7,7·10⁸) | percurso em profundidade da árvore em C, com memória O(g) por thread | g ≤ 25 em 0,36 s; g ≤ 32 em 76 s com 1 thread |
-| P16 | Só n ≤ N é testado; "não violar até N" não prova nada | Limitação matemática, não erro de código: não há cota explícita para n na literatura consultada | documentada; a saída mostra até que N se testou e em quais n houve violação | ver `docs/em-aberto.md` |
+| P16 | Só n ≤ N é testado; "não violar até N" não prova nada | Não havia, na literatura que o projeto consultava, uma cota explícita para n | modo `exato` do C: pelo Teorema 1 de Granville e Walker (2021), basta testar até n = F − g + 2; acima disso, β(n) é uma reta descendente ([extra D](extras/D-verificacao-exata.md)) | g ≤ 44: contagem exata para todo n, idêntica à de n ≤ 10, em 3 h 24 min |
 
 Erros nos textos (relatório e slides) estão em `docs/em-aberto.md`, seção "Correções de texto".
 

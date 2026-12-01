@@ -54,8 +54,8 @@ for (let n = 0; 3 * n <= gmax; n++) {
   const gw = val(3 * n, 2 * n);
   const sn = n >= 1 && 3 * n + 1 <= gmax ? val(3 * n + 1, 2 * n) : null;
   const tn = n >= 1 && 3 * n + 2 <= gmax ? val(3 * n + 2, 2 * n + 1) : null;
-  const o1 = n < A348619.length ? (BigInt(A348619[n]) === gw ? `${A348619[n]} ✓` : `${A348619[n]} ✗`) : '— (novo)';
-  const o2 = n >= 1 && sn !== null ? (n - 1 < A374773.length ? (BigInt(A374773[n - 1]) === sn ? `${A374773[n - 1]} ✓` : `${A374773[n - 1]} ✗`) : '— (novo)') : '';
+  const o1 = n < A348619.length ? (BigInt(A348619[n]) === gw ? `${A348619[n]} ✓` : `${A348619[n]} ✗`) : 'não listado (OEIS, 1/12/2026)';
+  const o2 = n >= 1 && sn !== null ? (n - 1 < A374773.length ? (BigInt(A374773[n - 1]) === sn ? `${A374773[n - 1]} ✓` : `${A374773[n - 1]} ✗`) : 'não listado (OEIS, 1/12/2026)') : '';
   p(`| ${n} | ${gw} | ${o1} | ${sn ?? ''} | ${o2} | ${tn ?? ''} | ${sn !== null && tn !== null ? (sn === tn ? 'sim' : '**não**') : ''} |`);
 }
 p();

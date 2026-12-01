@@ -59,5 +59,5 @@
   <text class="t1" x="542.5" y="150.61111111111111" font-size="11" text-anchor="middle">g = 37</text>
   <text class="t1" x="610" y="118.38888888888889" font-size="11" text-anchor="middle">g = 41</text>
 
-  <text class="t2" x="70" y="428" font-size="10.5">Fonte: logs/fase4/22_genero_alto/G44_N10_t16.log. O maior n violado cresce devagar com o gênero.</text>
+  <text class="t2" x="70" y="428" font-size="10.5">Fonte: logs/extras/exato_G44.log. O maior n violado cresce devagar com o gênero.</text>
 </svg>
