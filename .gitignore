@@ -1,0 +1,7 @@
+# Material original da IC (PDFs com formulários, dados pessoais e certificados): NÃO versionar
+material-original/
+
+# Executáveis gerados (compilar com: gcc -O3 -mpopcnt -fopenmp -static -o bin/buchweitz.exe src/c/buchweitz.c)
+bin/
+*.exe
+*.o
