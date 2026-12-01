@@ -1,0 +1,16 @@
+# Testes automáticos a cada envio: compila o programa em C e confere
+# n_g e NB2(g) com a literatura (OEIS A007323; Komeda via Kaplan e Ye).
+# Os testes do GAP rodam localmente (tests/rodar_testes.sh, no Windows).
+name: testes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar e testar o C
+        run: GCC=gcc bash tests/rodar_testes.sh
