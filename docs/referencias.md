@@ -24,6 +24,15 @@ Formato ABNT (NBR 6023). Os dados de artigos com DOI foram conferidos na Crossre
 - KOMEDA, J. Non-Weierstrass numerical semigroups. **Semigroup Forum**, v. 57, n. 2, p. 157–185, 1998. DOI: 10.1007/PL00005972. *Tabela NB₂(g) citada conforme Kaplan e Ye (2013); o artigo não foi consultado diretamente.*
 - HIRSCHFELD, J. W. P.; KORCHMÁROS, G.; TORRES, F. **Algebraic curves over a finite field**. Princeton: Princeton University Press, 2008.
 
+## Somas de conjuntos (usado no extra D)
+
+- GRANVILLE, A.; WALKER, A. A tight structure theorem for sumsets. **Proceedings of the American Mathematical Society**, v. 149, 2021. arXiv:2006.01041. *Teorema 1 consultado na versão do arXiv (ar5iv).*
+
+## Pure κ-sparse gapsets (usado no extra B)
+
+- ALMEIDA FILHO, G. B.; VIEIRA, S. C. A certain sequence on pure κ-sparse gapsets. arXiv:2407.21563, 2024.
+- OEIS FOUNDATION. **A348619** e **A374773**. The On-Line Encyclopedia of Integer Sequences. Disponível em: <https://oeis.org/A348619> e <https://oeis.org/A374773>. Acesso em: 1 dez. 2026.
+
 ## Semigrupos numéricos e contagem por gênero
 
 - ROSALES, J. C.; GARCÍA-SÁNCHEZ, P. A. **Numerical semigroups**. New York: Springer, 2009. (Developments in Mathematics, v. 20). DOI: 10.1007/978-1-4419-0160-6.

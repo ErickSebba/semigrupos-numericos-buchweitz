@@ -154,6 +154,13 @@ tk = df.groupby("kb", observed=True).agg(est=("peso", "sum"), v=("viola", "sum")
 p("\n| κ/g | semigrupos (estimado) | violam (exato) | fração |\n|---|---|---|---|")
 for kb, r in tk.iterrows():
     p(f"| {kb.left:.1f} < κ/g ≤ {kb.right:.1f} | {mil(r.est)} | {mil(r.v)} | {100 * r.v / r.est:.3f}% |")
+vv = df[df.viola == 1]
+reg = vv[3 * vv.kappa >= 2 * vv.g]
+igual = vv[3 * vv.kappa == 2 * vv.g]
+p(f"\n**Regiões do artigo do orientador e do trabalho com o Téo** (contagens exatas, g ≤ 32): "
+  f"{mil(len(reg))} violadores estão na região **2g ≤ 3κ** (hipótese do Teorema 5.1 de Almeida Filho e "
+  f"Bernardini), o primeiro em g = {reg.g.min()}; {mil(len(igual))} estão exatamente em **3κ = 2g** "
+  f"(o caso estudado pela função `ksgps`). Maior κ/g entre os violadores: {(vv.kappa / vv.g).max():.3f}.")
 qmax = int(df[df.viola == 1].q.max())
 p(f"\nAté g = 32, **nenhum violador tem profundidade maior que {qmax}** "
   f"({mil((df[df.viola == 1].q == qmax).sum())} violadores com q = {qmax}).\n")

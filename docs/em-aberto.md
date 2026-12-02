@@ -45,3 +45,10 @@ Em todos eles, Buch ∩ [2, 10] = {3}.
 | Relatório, referências | [4] repetido, [6] ausente; Eliahou et al. aparece duas vezes ([4] e [8]) | numeração corrigida em `docs/referencias.md` |
 | Slide 6 | "46 ≤ 45" | 46 > 45 (é a violação) |
 | Slides, ref. [4] | Eliahou et al. "[S.l.: s.n.], [s.d.]" | referência completa (`docs/referencias.md`) |
+
+## 5. Perguntas abertas pelos extras E e F
+
+- **Famílias que se estabilizam:** três famílias de lacunas passam a ter conjunto de Buchweitz fixo, [3, 4] a partir de m = 29 e [3, 5] a partir de m = 42 ([E-familias.md](extras/E-familias.md)). Uma demonstração no estilo do extra C mostraria que os conjuntos {3, 4} e [3, 5] também aparecem como conjuntos de Buchweitz em famílias infinitas. Isso se liga à Questão 4.3 de Eliahou et al.
+- **Intervalos (Questão 4.1 de Eliahou et al.):** todos os 269 073 violadores com g ≤ 32 têm conjunto de Buchweitz em forma de intervalo. Isso vale para g maior? Existe uma prova?
+- **Profundidade:** até g = 32, nenhum violador tem profundidade q = ⌈c/m⌉ ≥ 6. A corrida do extra F confere isso até g = 45. Se o padrão continuar, vale tentar uma prova, possivelmente usando a Prop. 3 de Kaplan e Ye, que limita g em função de m para os violadores em certos casos.
+- **Maior salto:** até g = 32, há 210 violadores na região 2g ≤ 3κ e 34 em 3κ = 2g ([E-padroes.md](extras/E-padroes.md)). Como esses números crescem com g? A corrida do extra F traz a tabela exata até g = 45.

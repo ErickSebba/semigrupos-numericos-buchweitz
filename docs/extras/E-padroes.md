@@ -156,6 +156,8 @@ A **profundidade** q = ⌈c/m⌉ e o **maior salto** κ são invariantes usados 
 | 0.6 < κ/g ≤ 0.8 | 159.909 | 709 | 0.443% |
 | 0.8 < κ/g ≤ 1.2 | 1.500 | 0 | 0.000% |
 
+**Regiões do artigo do orientador e do trabalho com o Téo** (contagens exatas, g ≤ 32): 210 violadores estão na região **2g ≤ 3κ** (hipótese do Teorema 5.1 de Almeida Filho e Bernardini), o primeiro em g = 23; 34 estão exatamente em **3κ = 2g** (o caso estudado pela função `ksgps`). Maior κ/g entre os violadores: 0.781.
+
 Até g = 32, **nenhum violador tem profundidade maior que 5** (16 violadores com q = 5).
 
 ## 5. Próximo passo: conferência exata
