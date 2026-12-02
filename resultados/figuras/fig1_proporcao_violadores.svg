@@ -12,7 +12,7 @@
   </style>
   <rect class="sup" width="780" height="440" rx="8"/>
   <text class="t1" x="70" y="30" font-size="17" font-weight="600">Fração de semigrupos que violam a condição de Buchweitz</text>
-  <text class="t2" x="70" y="50" font-size="12.5">Todos os semigrupos de gênero g = 16…44; todos os n ≥ 2 (verificação exata)</text>
+  <text class="t2" x="70" y="50" font-size="12.5">Todos os semigrupos de gênero g = 16…45; todos os n ≥ 2 (verificação exata)</text>
   <line class="grade" x1="70" x2="610" y1="362" y2="362" stroke-width="1"/>
   <text class="t2" x="62" y="366" font-size="11" text-anchor="end">0%</text>
   <line class="grade" x1="70" x2="610" y1="289.5" y2="289.5" stroke-width="1"/>
@@ -24,29 +24,30 @@
   <line class="grade" x1="70" x2="610" y1="72" y2="72" stroke-width="1"/>
   <text class="t2" x="62" y="76" font-size="11" text-anchor="end">1,5%</text>
   <text class="t2" x="70" y="380" font-size="11" text-anchor="middle">16</text>
-  <text class="t2" x="147.14285714285714" y="380" font-size="11" text-anchor="middle">20</text>
-  <text class="t2" x="224.28571428571428" y="380" font-size="11" text-anchor="middle">24</text>
-  <text class="t2" x="301.42857142857144" y="380" font-size="11" text-anchor="middle">28</text>
-  <text class="t2" x="378.57142857142856" y="380" font-size="11" text-anchor="middle">32</text>
-  <text class="t2" x="455.7142857142857" y="380" font-size="11" text-anchor="middle">36</text>
-  <text class="t2" x="532.8571428571429" y="380" font-size="11" text-anchor="middle">40</text>
-  <text class="t2" x="610" y="380" font-size="11" text-anchor="middle">44</text>
+  <text class="t2" x="144.48275862068965" y="380" font-size="11" text-anchor="middle">20</text>
+  <text class="t2" x="218.9655172413793" y="380" font-size="11" text-anchor="middle">24</text>
+  <text class="t2" x="293.44827586206895" y="380" font-size="11" text-anchor="middle">28</text>
+  <text class="t2" x="367.9310344827586" y="380" font-size="11" text-anchor="middle">32</text>
+  <text class="t2" x="442.4137931034483" y="380" font-size="11" text-anchor="middle">36</text>
+  <text class="t2" x="516.8965517241379" y="380" font-size="11" text-anchor="middle">40</text>
+  <text class="t2" x="591.3793103448276" y="380" font-size="11" text-anchor="middle">44</text>
   <line class="eixo" x1="70" x2="610" y1="362" y2="362" stroke-width="1"/>
   <text class="t2" x="340" y="402" font-size="12" text-anchor="middle">gênero g</text>
   <text class="t2" x="18" y="217" font-size="12" text-anchor="middle" transform="rotate(-90 18 217)">semigrupos que violam (%)</text>
-  <polyline class="s1 sem" stroke-width="2"  stroke-linejoin="round" points="70,353.9545013177972 89.28571428571428,347.5811062771908 108.57142857142857,340.4658795574367 127.85714285714286,334.4596391263058 147.14285714285714,326.844724926017 166.42857142857144,316.61512900494154 185.71428571428572,306.19799959966167 205,299.8033063684345 224.28571428571428,289.06285563428423 243.57142857142858,280.3589313334361 262.8571428571429,270.8551936954702 282.1428571428571,260.8029025918698 301.42857142857144,251.29953180968232 320.7142857142857,243.12086303828266 340,232.4953548985707 359.2857142857143,222.9040514721318 378.57142857142856,213.10411907721823 397.85714285714283,203.5279286597591 417.14285714285717,193.5251177346342 436.42857142857144,182.969124195211 455.7142857142857,173.8450370302433 475,164.14016312202008 494.2857142857143,153.4881937531956 513.5714285714286,143.1911007241433 532.8571428571429,133.77118859670637 552.1428571428571,123.73212351702642 571.4285714285714,113.45129077562848 590.7142857142858,102.66948986610413 610,93.54544241283594"/>
+  <polyline class="s1 sem" stroke-width="2"  stroke-linejoin="round" points="70,353.9545013177972 88.62068965517241,347.5811062771908 107.24137931034483,340.4658795574367 125.86206896551724,334.4596391263058 144.48275862068965,326.844724926017 163.1034482758621,316.61512900494154 181.72413793103448,306.19799959966167 200.3448275862069,299.8033063684345 218.9655172413793,289.06285563428423 237.58620689655172,280.3589313334361 256.2068965517242,270.8551936954702 274.8275862068965,260.8029025918698 293.44827586206895,251.29953180968232 312.0689655172414,243.12086303828266 330.6896551724138,232.4953548985707 349.3103448275862,222.9040514721318 367.9310344827586,213.10411907721823 386.551724137931,203.5279286597591 405.17241379310343,193.5251177346342 423.7931034482759,182.969124195211 442.4137931034483,173.8450370302433 461.0344827586207,164.14016312202008 479.6551724137931,153.4881937531956 498.2758620689655,143.1911007241433 516.8965517241379,133.77118859670637 535.5172413793102,123.73212351702642 554.1379310344828,113.45129077562848 572.7586206896551,102.66948986610413 591.3793103448276,93.54544241283594 610,83.48961843420852"/>
   <circle class="s1" cx="70" cy="353.9545013177972" r="4.5"/>
-  <circle class="s1" cx="147.14285714285714" cy="326.844724926017" r="4.5"/>
-  <circle class="s1" cx="224.28571428571428" cy="289.06285563428423" r="4.5"/>
-  <circle class="s1" cx="301.42857142857144" cy="251.29953180968232" r="4.5"/>
-  <circle class="s1" cx="378.57142857142856" cy="213.10411907721823" r="4.5"/>
-  <circle class="s1" cx="455.7142857142857" cy="173.8450370302433" r="4.5"/>
-  <circle class="s1" cx="532.8571428571429" cy="133.77118859670637" r="4.5"/>
-  <circle class="s1" cx="610" cy="93.54544241283594" r="4.5"/>
-  <text class="t1" x="620" y="97.54544241283594" font-size="12" text-anchor="start">1,389% em g = 44</text>
-  <text class="t2" x="620" y="113.54544241283594" font-size="11" text-anchor="start">(75.820.846 de</text>
-  <text class="t2" x="620" y="127.54544241283594" font-size="11" text-anchor="start">5.460.401.576)</text>
+  <circle class="s1" cx="144.48275862068965" cy="326.844724926017" r="4.5"/>
+  <circle class="s1" cx="218.9655172413793" cy="289.06285563428423" r="4.5"/>
+  <circle class="s1" cx="293.44827586206895" cy="251.29953180968232" r="4.5"/>
+  <circle class="s1" cx="367.9310344827586" cy="213.10411907721823" r="4.5"/>
+  <circle class="s1" cx="442.4137931034483" cy="173.8450370302433" r="4.5"/>
+  <circle class="s1" cx="516.8965517241379" cy="133.77118859670637" r="4.5"/>
+  <circle class="s1" cx="591.3793103448276" cy="93.54544241283594" r="4.5"/>
+  <circle class="s1" cx="610" cy="83.48961843420852" r="4.5"/>
+  <text class="t1" x="620" y="87.48961843420852" font-size="12" text-anchor="start">1,441% em g = 45</text>
+  <text class="t2" x="620" y="103.48961843420852" font-size="11" text-anchor="start">(128.044.958 de</text>
+  <text class="t2" x="620" y="117.48961843420852" font-size="11" text-anchor="start">8.888.486.816)</text>
   <text class="t2" x="74" y="313.9545013177972" font-size="11" text-anchor="start">g = 16: 2 de 4806</text>
 
-  <text class="t2" x="70" y="428" font-size="10.5">Fonte: logs/extras/exato_G44.log. Kaplan e Ye (2013) provam que essa fração tende a 0 quando g → ∞.</text>
+  <text class="t2" x="70" y="428" font-size="10.5">Fonte: logs/extras/exato_G45.log. Kaplan e Ye (2013) provam que essa fração tende a 0 quando g → ∞.</text>
 </svg>

@@ -51,6 +51,7 @@ Para cada semigrupo, o modo `exato` (`bin/buchweitz.exe exato G`) também verifi
   - `falha_afim` = 0, `infinito` = 0 e nenhuma violação depois de n₀ + 1;
   - portanto, **nenhum semigrupo de gênero ≤ 44 viola a condição só em n ≥ 11**, e o maior n violado até g = 44 é 10.
   - Tabela completa: `docs/resultados.md`.
+- **g ≤ 45** (extra F, `logs/extras/exato_G45.log`; 6 h 04 min; ≈2,3 · 10¹⁰ semigrupos): `falha_afim` = 0 e `infinito` = 0. Em g = 45 aparece a primeira violação em **n = 11**, com 5 semigrupos.
 
 A varredura com N = 20 (`logs/fase4/23_N_maior/G44_N20_t16.log`) foi **interrompida de propósito** depois de 50 min, sem resultado: o modo exato responde a pergunta para **todos** os n, e não só para n ≤ 20, com custo estimado menor (≈2,2× o de n ≤ 10, medido em g ≤ 30; o de n ≤ 20 cresceria com N²).
 

@@ -1,15 +1,15 @@
-# Resultados: condição de Buchweitz em todos os semigrupos de gênero ≤ 44
+# Resultados: condição de Buchweitz em todos os semigrupos de gênero ≤ 45
 
-Verificação **exata, para todo n ≥ 2**, gerada a partir de `logs/extras/exato_G44.log`.
-- **Comando:** `bin/buchweitz.exe exato 44 16`.
-- **Execução:** 3 h 24 min, 16 threads, Ryzen 7 5700G.
+Verificação **exata, para todo n ≥ 2**, de todos os 23022228615 semigrupos numéricos de gênero ≤ 45.
+- **Fonte:** `logs/extras/exato_G45.log`, comando `bin/buchweitz.exe exato 45 16`, 6 h 04 min com 16 threads, Ryzen 7 5700G.
 - **Método:** `docs/extras/D-verificacao-exata.md`.
-- **Versão em CSV:** `resultados/buchweitz_exato_G44.csv`.
+- **Versão em CSV:** `resultados/buchweitz_exato_G45.csv`.
+- **Gerado por:** `scripts/gerar_resultados.sh`.
 
 Colunas:
-- **n_g**: semigrupos de gênero g. Idêntico à OEIS A007323 para todo g ≤ 44 (`resultados/referencias.md`).
+- **n_g**: semigrupos de gênero g. Idêntico à OEIS A007323 para todo g ≤ 45 (`resultados/referencias.md`).
 - **NB₂**: violam com n = 2. Idêntico à tabela de Komeda (via Kaplan e Ye) para g = 16…25.
-- **violam (algum n)**: violam para pelo menos um n ≥ 2. É o NB(g) de Kaplan e Ye, que até agora não tinha valores publicados nas fontes consultadas.
+- **violam (algum n)**: violam para pelo menos um n ≥ 2. É o NB(g) de Kaplan e Ye, sem valores publicados nas fontes consultadas.
 - **só em n ≥ 3**: violam, mas **não** em n = 2.
 - **maior n**: maior n em que algum semigrupo de gênero g viola.
 
@@ -46,17 +46,18 @@ Para g ≤ 15, nenhum semigrupo viola, para nenhum n.
 | 42 | 2058356522 | 26434290 | 26462165 | 27875 | 10 |
 | 43 | 3353191846 | 44936650 | 44978532 | 41882 | 10 |
 | 44 | 5460401576 | 75759711 | 75820846 | 61135 | 10 |
-
-**Conferências:**
-- O modo exato dá, para todo g ≤ 44, **exatamente as mesmas contagens** que o teste com n ≤ 10 (`logs/fase4/22_genero_alto/G44_N10_t16.log`). Ou seja, nenhum semigrupo de gênero ≤ 44 viola a condição **apenas** em n ≥ 11.
-- A conferência interna do teorema de Granville e Walker (coluna `falha_afim`) e a de finitude (coluna `infinito`) deram 0 em todos os gêneros.
+| 45 | 8888486816 | 127956709 | 128044958 | 88249 | 11 |
 
 A primeira violação em cada n acontece em:
 
-| n | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|
-| menor g | 16 | 19 | 22 | 24 | 28 | 30 | 34 | 37 | 41 |
+| n | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| menor g | 16 | 19 | 22 | 24 | 28 | 30 | 34 | 37 | 41 | 45 |
+
+**Conferências:**
+- Até g = 44, as contagens exatas são **idênticas** às do teste com n ≤ 10 (`logs/fase4/22_genero_alto/G44_N10_t16.log`).
+- A conferência interna do teorema de Granville e Walker (coluna `falha_afim`) e a de finitude (coluna `infinito`) deram 0 em todos os gêneros.
 
 Os semigrupos que violam **sem** violar em n = 2, até g = 40, estão em `resultados/violadores_sem_n2_G40_N10.txt`, uma linha por semigrupo: `g m | lacunas | n violados`.
 
-Figuras: `resultados/figuras/`. Tabela do maior salto entre lacunas (extra B): `docs/extras/B-maior-salto.md`.
+Gráficos: `resultados/figuras/`. Tabelas por maior salto e por profundidade: `docs/extras/B-maior-salto.md` e `docs/extras/README.md`.

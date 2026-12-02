@@ -19,11 +19,11 @@ where nL is the set of sums of n gaps, with repetition. The project checks this 
 
 ## Main results
 
-All numerical semigroups of genus g ≤ 44 (about 1.4 × 10¹⁰) were checked for n ≤ 10 in 51 minutes on a 16-thread desktop.
-- The counts n_g match OEIS A007323 for every g ≤ 44.
+All numerical semigroups of genus g ≤ 45 (about 2.3 × 10¹⁰) were checked exactly, for every n ≥ 2, in 6 h 04 min on a 16-thread desktop.
+- The counts n_g match OEIS A007323 for every g ≤ 45.
 - The number of semigroups failing at n = 2 matches Komeda's table (1998, as reproduced by Kaplan and Ye, 2013) for g = 16…25.
 - The smallest semigroup found that satisfies the condition at n = 2 but fails it at n = 3 has genus 19: ⟨16, …, 25, 28, 29⟩, with #3L = 91 > 90.
-- The largest violated n grows slowly with g: n = 10 first occurs at g = 41.
+- The largest violated n grows slowly with g: n = 10 first occurs at g = 41 and n = 11 at g = 45.
 
 Full tables are in [`docs/resultados.md`](docs/resultados.md).
 

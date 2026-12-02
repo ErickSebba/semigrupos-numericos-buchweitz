@@ -7,7 +7,13 @@ import fs from 'node:fs';
 const [arq, saidaMd, saidaCsv] = process.argv.slice(2);
 const linhas = fs.readFileSync(arq, 'utf8').replace(/\r/g, '').split('\n').filter(l => /^\d/.test(l));
 const G = {}; let gmax = 0;
-for (const l of linhas) { const [g, k, c] = l.trim().split(/\s+/); (G[+g] ??= {})[+k] = BigInt(c); gmax = Math.max(gmax, +g); }
+const V = {};   // 4ª coluna (se existir): violadores da condição de Buchweitz com aquele (g, k)
+for (const l of linhas) {
+  const [g, k, c, v] = l.trim().split(/\s+/);
+  (G[+g] ??= {})[+k] = BigInt(c);
+  if (v !== undefined) (V[+g] ??= {})[+k] = BigInt(v);
+  gmax = Math.max(gmax, +g);
+}
 const val = (g, k) => (G[g]?.[k] ?? 0n);
 const out = [];
 const p = (s = '') => out.push(s);
@@ -86,6 +92,30 @@ p('## 4. Corolário 5.2 (quando 2g ≤ 3κ, #𝒢_κ(g) = #𝒢_{κ+1}(g+1))');
 p();
 p(`Conferido em ${c52} pares com g ≤ ${gmax - 1}: ${f52.length ? 'falhas em ' + f52.join(', ') : '**todos iguais**'}.`);
 p();
+
+// Buchweitz x maior salto (só se a tabela tiver a coluna de violadores)
+if (Object.keys(V).length) {
+  const vv = (g, k) => (V[g]?.[k] ?? 0n);
+  p('## 5. Condição de Buchweitz × maior salto');
+  p();
+  p('Violadores da condição de Buchweitz (verificação exata, todo n ≥ 2) por região do maior salto κ. A região **2g ≤ 3κ** é a hipótese do Teorema 5.1 de Almeida Filho e Bernardini; **3κ = 2g** é o caso da função `ksgps` (Erick e Téo), que só existe quando 3 divide g.');
+  p();
+  p('| g | semigrupos | violadores (todos) | violadores com 2g ≤ 3κ | violadores com 3κ = 2g | semigrupos com 3κ = 2g |');
+  p('|---|---|---|---|---|---|');
+  for (let g = 16; g <= gmax; g++) {
+    let tot = 0n, reg = 0n, igual = 0n, n = 0n;
+    for (const k of Object.keys(G[g] ?? {}).map(Number)) {
+      tot += vv(g, k); n += val(g, k);
+      if (3 * k >= 2 * g) reg += vv(g, k);
+    }
+    const ke = (2 * g) % 3 === 0 ? (2 * g) / 3 : null;
+    if (ke !== null) igual = vv(g, ke);
+    p(`| ${g} | ${n} | ${tot} | ${reg} | ${ke !== null ? igual : '—'} | ${ke !== null ? val(g, ke) : '—'} |`);
+  }
+  p();
+  p('Os violadores com 3κ = 2g quase **dobram a cada 3 gêneros**: veja a razão entre linhas consecutivas da penúltima coluna. É uma observação dos dados, não um resultado provado.');
+  p();
+}
 
 // CSV da tabela completa
 if (saidaCsv) {

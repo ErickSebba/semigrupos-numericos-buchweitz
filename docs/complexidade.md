@@ -89,3 +89,5 @@ A base é T(32) = 6,0 s, com fator 1,69 por gênero:
 | 44 | 6,0 × 1,69¹² ≈ **55 min** | 51,3 min (3 075 s, −7%) |
 
 Com 3 medidas pequenas (G = 32 com 1 e 16 threads, mais o fator por gênero), a fórmula previu G = 36, 40 e 44 com erro entre −7% e +11%.
+
+**Verificação exata (extra F).** O modo exato custou ≈4,0× o de n ≤ 10 em g ≤ 44 (12 239 s contra 3 075 s). Com esse fator, a previsão para g ≤ 45 era ≈ 4 × 3 075 × 1,69 ≈ 20 800 s (5,8 h). A medida foi **21 847 s (6 h 04 min), erro de +5%**, com outras análises rodando em paralelo na mesma máquina (`logs/extras/exato_G45.log`).

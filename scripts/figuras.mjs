@@ -28,7 +28,7 @@ const tempoGapMs  = (arq) => Number((ler(arq).match(/#tempo_gap_ms (\d+)/) || []
 const erroMemoria = (arq) => /ERRO DE MEMÓRIA/.test(ler(arq));
 
 // melhor tabela disponível: modo exato, se existir; senão N = 10
-const ARQ_TAB = existe('logs/extras/exato_G44.log') ? 'logs/extras/exato_G44.log'
+const ARQ_TAB = existe('logs/extras/exato_G45.log') ? 'logs/extras/exato_G45.log' : existe('logs/extras/exato_G44.log') ? 'logs/extras/exato_G44.log'
                                                      : 'logs/fase4/22_genero_alto/G44_N10_t16.log';
 const tab = tabelaArvore(ARQ_TAB);
 

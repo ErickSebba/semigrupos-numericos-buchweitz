@@ -38,8 +38,8 @@ em que nL é o conjunto das somas de n lacunas, com repetição. Quando a desigu
 
 ## Resultados principais
 
-Foram testados **todos os semigrupos de gênero até 44** (≈ 14 bilhões). A verificação é **exata**: vale para todo n ≥ 2, e não só até um N fixo. As contagens conferem com a literatura:
-- **número de semigrupos por gênero (n_g):** idêntico à OEIS A007323 para todo g ≤ 44;
+Foram testados **todos os semigrupos de gênero até 45** (≈ 23 bilhões). A verificação é **exata**: vale para todo n ≥ 2, e não só até um N fixo. As contagens conferem com a literatura:
+- **número de semigrupos por gênero (n_g):** idêntico à OEIS A007323 para todo g ≤ 45;
 - **violadores em n = 2:** idênticos à tabela de Komeda (1998), citada por Kaplan e Ye (2013), para g = 16…25.
 
 | g | n_g | violam em n = 2 | violam (algum n) | violam só em n ≥ 3 | maior n violado |
@@ -52,12 +52,13 @@ Foram testados **todos os semigrupos de gênero até 44** (≈ 14 bilhões). A v
 | 35 | 66 687 201 | 615 762 | 617 538 | 1 776 | 8 |
 | 40 | 774 614 284 | 9 131 247 | 9 144 274 | 13 027 | 9 |
 | 44 | 5 460 401 576 | 75 759 711 | 75 820 846 | 61 135 | 10 |
+| 45 | 8 888 486 816 | 127 956 709 | 128 044 958 | 88 249 | 11 |
 
 - **Menor semigrupo que passa em n = 2 e falha em n = 3:** gênero 19, S = ⟨16, …, 25, 28, 29⟩, com #2L = 54 = 3·18 e #3L = 91 > 5·18. É o primeiro de uma família infinita cujo conjunto de Buchweitz é exatamente {3}. A demonstração está no [extra C](docs/extras/C-familia-so-n3.md).
-- **O maior n violado cresce devagar:** n = 7 aparece em g = 30, n = 9 em g = 37 e n = 10 em g = 41. Nenhum semigrupo de gênero ≤ 44 viola **só** em n ≥ 11.
+- **O maior n violado cresce devagar:** n = 7 aparece em g = 30, n = 9 em g = 37, n = 10 em g = 41 e n = 11 em g = 45.
 - **Ressalva:** satisfazer a condição não prova que S é de Weierstrass, porque ela é só uma condição necessária ([pontos em aberto](docs/em-aberto.md)).
 
-A tabela completa, de g = 16 a 44, está em [docs/resultados.md](docs/resultados.md).
+A tabela completa, de g = 16 a 45, está em [docs/resultados.md](docs/resultados.md).
 
 ## O que foi feito
 
@@ -77,7 +78,7 @@ A tabela completa, de g = 16 a 44, está em [docs/resultados.md](docs/resultados
    | `main(16,6,13)` | 2 h 46 min, no limite de 2 GB | 0,22 s |
    | `main(16,7,13)` | erro de memória | 0,25 s |
 
-3. **Gêneros maiores:** um programa em C percorre todos os semigrupos sem guardá-los na memória. O gênero ≤ 44 inteiro levou 51 min para n ≤ 10 e 3 h 24 min de forma exata.
+3. **Gêneros maiores:** um programa em C percorre todos os semigrupos sem guardá-los na memória. Os gêneros ≤ 44 levaram 51 min para n ≤ 10 e 3 h 24 min de forma exata; os gêneros ≤ 45, 6 h 04 min de forma exata.
 4. **Outras correções:** são 16 problemas, cada um com motivo e comparação antes × depois ([comparação](docs/comparacao.md)).
 5. **Testes e previsão de tempo:** os testes rodam com um comando, e o tempo foi previsto pela complexidade antes de cada execução longa, com erro entre −18% e +11% ([complexidade](docs/complexidade.md)).
 
@@ -86,10 +87,10 @@ A tabela completa, de g = 16 a 44, está em [docs/resultados.md](docs/resultados
 | | Assunto |
 |---|---|
 | A | [Gráficos](resultados/figuras/README.md) gerados direto dos registros |
-| B | [Maior salto entre lacunas](docs/extras/B-maior-salto.md): Tabela 3 de Almeida Filho e Bernardini (2022) estendida até g = 44, termos novos das sequências OEIS A348619 e A374773, conferência das Questões 6.1 e 6.2 |
+| B | [Maior salto entre lacunas](docs/extras/B-maior-salto.md): Tabela 3 de Almeida Filho e Bernardini (2022) estendida até g = 45, termos novos das sequências OEIS A348619 e A374773, conferência das Questões 6.1 e 6.2, violadores por maior salto |
 | C | [Família com conjunto de Buchweitz {3}](docs/extras/C-familia-so-n3.md), com demonstração |
 | D | [Verificação exata para todo n](docs/extras/D-verificacao-exata.md), pelo teorema de Granville e Walker (2021) |
-| E | [Busca de padrões](docs/extras/README.md#e-busca-de-padrões): 54 famílias candidatas (1 constante, 3 que se estabilizam, 50 que crescem); todo conjunto de Buchweitz com g ≤ 32 é um intervalo (Questão 4.1 de Eliahou et al.); nenhum violador com profundidade q ≥ 6 até g = 32 |
+| E | [Busca de padrões](docs/extras/README.md#e-busca-de-padrões): 54 famílias candidatas (1 constante, 3 que se estabilizam, 50 que crescem); todo conjunto de Buchweitz com g ≤ 32 é um intervalo (Questão 4.1 de Eliahou et al.); a maior profundidade dos violadores cresce devagar (q = 6 a partir de g = 37, q = 7 em g = 44) |
 
 Explicação de cada extra e do que ainda falta conferir: [docs/extras/README.md](docs/extras/README.md).
 
