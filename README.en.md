@@ -2,7 +2,7 @@
 
 The main documentation is in Portuguese ([`README.md`](README.md)). This page is a short summary.
 
-This repository holds an undergraduate research project (VIC/UFMT, 2024–2025; advisor: Prof. Gilberto Brito de Almeida Filho) on the **Buchweitz condition** for numerical semigroups. A numerical semigroup S of genus g ≥ 2 with gap set L is Weierstrass only if
+This repository holds an undergraduate research project (VIC/UFMT, 2024–2025) by Erick G. B. Sebba, Téo M. P. da Silva and Prof. Gilberto Brito de Almeida Filho (advisor) on the **Buchweitz condition** for numerical semigroups. A numerical semigroup S of genus g ≥ 2 with gap set L is Weierstrass only if
 
   #nL ≤ (2n − 1)(g − 1) for every n ≥ 2,
 

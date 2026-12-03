@@ -1,6 +1,6 @@
 # Extra C: uma família de semigrupos com conjunto de Buchweitz igual a {3}
 
-> **Status:** proposição e demonstração elementar escritas nesta revisão (dez/2026), **ainda não revisadas por um especialista**. A verificação por computador cobre m = 7…80 e n = 2…64, em C e em GAP, sem divergências. Fica para o orientador avaliar se a demonstração está correta e se o resultado já é conhecido.
+> **Status: em estudo.** Proposição e demonstração elementar escritas nesta revisão (dez/2026), **sem revisão de pares**. A verificação por computador cobre m = 7…80 e n = 2…64, em C e em GAP, sem divergências. Não se sabe se o resultado já é conhecido na literatura.
 
 ## Como apareceu
 

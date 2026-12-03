@@ -35,7 +35,7 @@ Cada correção tem um motivo e uma medida antes × depois com **os mesmos parâ
 ## 4. Conferir contra resultados conhecidos
 
 Nenhum número de referência foi escrito de memória. Fontes e valores estão em `resultados/referencias.md`:
-- **n_g:** OEIS A007323. Conferido para g ≤ 44.
+- **n_g:** OEIS A007323. Conferido para g ≤ 45.
 - **NB₂(g):** tabela de Komeda (1998), reproduzida por Kaplan e Ye (2013). Conferido para g = 16…25.
 - **Exemplos de Eliahou et al. (2023):** o exemplo de Buchweitz e o semigrupo ⟨3,7⟩.
 

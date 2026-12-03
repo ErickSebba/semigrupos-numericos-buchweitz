@@ -41,9 +41,9 @@ Os dados mostram ainda dois comportamentos:
 
 O tempo de execução foi previsto a partir da complexidade das funções antes de cada execução longa, e as medições serviram para confirmar essas previsões. O erro ficou entre −18% e +11%. A análise também indicou corretamente em que n o código original estoura a memória.
 
-## Resultados adicionais (a revisar)
+## Resultados adicionais (em estudo)
 
-Além do escopo da IC, foram obtidos três resultados que dependem da revisão do orientador:
+Além do escopo da IC, foram obtidos os resultados abaixo, ainda em estudo e sem revisão de pares:
 
 - **Verificação exata.** A partir de n = F − g + 1, o Teorema 1 de Granville e Walker (2021) garante que #nL cresce de forma afim. Então a diferença #nL − (2n − 1)(g − 1) vira uma reta descendente, e basta testar até n = F − g + 2. Com isso, as contagens da tabela acima valem para **todo** n. Até g = 44, nenhum semigrupo viola a condição apenas em n ≥ 11; em g = 45 aparecem as primeiras violações em n = 11.
 - **Família com conjunto de Buchweitz {3}.** O exemplo de gênero 19 é o primeiro da família L_m = [1, m − 1] ∪ {2m − 6, 2m − 5, 2m − 2, 2m − 1}. Foi demonstrado que, para todo m ≥ 16, a condição falha exatamente em n = 3, e que para 7 ≤ m ≤ 15 ela não falha. A família não aparece nas fontes consultadas.
@@ -52,7 +52,7 @@ Além do escopo da IC, foram obtidos três resultados que dependem da revisão d
 
 ## Limitações e próximos passos
 
-A condição de Buchweitz é apenas necessária. Satisfazê-la não garante que o semigrupo seja de Weierstrass. Além disso, a verificação exata e a demonstração da família precisam ser conferidas por um especialista antes de serem citadas.
+A condição de Buchweitz é apenas necessária. Satisfazê-la não garante que o semigrupo seja de Weierstrass. Além disso, a verificação exata e a demonstração da família não passaram por revisão de pares e devem ser tratadas como inconclusivas até lá.
 
 Ficam como possíveis continuações três frentes:
 

@@ -6,7 +6,6 @@ authors:
   - family-names: Sebba
     given-names: "Erick G. B."
     affiliation: "Universidade Federal de Mato Grosso (UFMT)"
-contributors:
   - family-names: "da Silva"
     given-names: "Téo M. P."
     affiliation: "Universidade Federal de Mato Grosso (UFMT)"
@@ -25,5 +24,5 @@ keywords:
 abstract: >-
   Código original (2024-2025) e versão corrigida (2026) da iniciação científica
   "O estudo da condição de Buchweitz via programação" (VIC/UFMT). Verifica a
-  condição #nL <= (2n-1)(g-1) em todos os semigrupos numéricos de gênero até 44,
+  condição #nL <= (2n-1)(g-1) em todos os semigrupos numéricos de gênero até 45,
   em GAP (pacote NumericalSgps) e em C.

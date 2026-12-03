@@ -14,3 +14,6 @@ logs/testes/menu/
 experimentos/extras/E/*.csv
 .venv/
 __pycache__/
+
+# Notas pessoais para o orientador (não públicas)
+privado/

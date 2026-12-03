@@ -1,6 +1,6 @@
 # Como rodar, passo a passo (sem precisar programar)
 
-> **Não é preciso rodar nada para ver os resultados.** As tabelas estão em [`resultados.md`](resultados.md), as figuras em [`../resultados/figuras/`](../resultados/figuras/) e o resumo em [`resumo-para-orientador.md`](resumo-para-orientador.md). Este guia serve para quem quiser **ver o programa funcionando**.
+> **Não é preciso rodar nada para ver os resultados.** As tabelas estão em [`resultados.md`](resultados.md), as figuras em [`../resultados/figuras/`](../resultados/figuras/) e o resumo em [`resumo.md`](resumo.md). Este guia serve para quem quiser **ver o programa funcionando**.
 
 O guia é para Windows 10 ou 11. A instalação leva uns 10 minutos, e a demonstração, uns 2.
 

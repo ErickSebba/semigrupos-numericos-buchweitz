@@ -2,9 +2,10 @@
 
 Repositório da iniciação científica **"O estudo da condição de Buchweitz via programação"**, plano de trabalho do projeto *Curvas algébricas e semigrupos numéricos* (VIC/UFMT, ciclo 2024–2025, Campus Várzea Grande), e da revisão feita em 2026.
 
-- **Aluno:** Erick G. B. Sebba (Engenharia de Computação)
-- **Orientador:** Prof. Dr. Gilberto Brito de Almeida Filho
-- **Parceria no trabalho com saltos entre lacunas e nos resumos do CNMAC 2024:** Téo M. P. da Silva
+**Autores:**
+- Erick G. B. Sebba (Engenharia de Computação, UFMT): autor da IC e da revisão;
+- Téo M. P. da Silva (UFMT): coautor do trabalho com saltos entre lacunas e dos resumos do CNMAC 2024;
+- Prof. Dr. Gilberto Brito de Almeida Filho (UFMT): orientador da IC.
 
 *Summary in English: [README.en.md](README.en.md).*
 
@@ -14,9 +15,9 @@ Nenhum dos caminhos abaixo exige saber programar.
 
 | Quero… | Abra |
 |---|---|
-| **1. entender o que foi feito**, em 2 páginas | [Resumo da revisão](docs/resumo-para-orientador.md) |
+| **1. entender o que foi feito**, em 2 páginas | [Resumo da revisão](docs/resumo.md) |
 | **2. ver os resultados**: tabelas e gráficos | [Tabela de resultados](docs/resultados.md) e [gráficos](resultados/figuras/README.md) |
-| **3. ver os resultados novos a revisar**: demonstrações, conjecturas e dados ligados ao trabalho do orientador | [Extras](docs/extras/README.md) |
+| **3. ver os resultados novos, ainda em estudo**: demonstrações, conjecturas e dados ligados ao artigo de Almeida Filho e Bernardini (2022) | [Extras](docs/extras/README.md) |
 | **4. testar no meu computador** (Windows) | [Como rodar, passo a passo](docs/como-rodar.md): instalar o GAP e dar dois cliques em `rodar_exemplos.bat` ou `menu.bat` |
 | **5. ver o código original da IC** | [Código da época](original/README.md) |
 | ler as definições, com exemplos feitos à mão | [Definições](docs/definicoes.md) |
@@ -82,7 +83,7 @@ A tabela completa, de g = 16 a 45, está em [docs/resultados.md](docs/resultados
 4. **Outras correções:** são 16 problemas, cada um com motivo e comparação antes × depois ([comparação](docs/comparacao.md)).
 5. **Testes e previsão de tempo:** os testes rodam com um comando, e o tempo foi previsto pela complexidade antes de cada execução longa, com erro entre −18% e +11% ([complexidade](docs/complexidade.md)).
 
-## Extras: resultados novos, a revisar
+## Extras: resultados novos (em estudo)
 
 | | Assunto |
 |---|---|

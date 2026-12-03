@@ -1,6 +1,6 @@
 # Extra D: verificação exata, para todo n ≥ 2
 
-> **Status:** método implementado e aplicado (dez/2026). O argumento matemático abaixo usa dois resultados publicados e deve ser conferido pelo orientador antes de ser citado como prova.
+> **Status: em estudo.** Método implementado e aplicado (dez/2026). O argumento matemático abaixo usa dois resultados publicados, mas **não passou por revisão de pares**; até lá, trate-o como inconclusivo.
 
 ## O problema
 

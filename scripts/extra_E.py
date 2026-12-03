@@ -13,7 +13,7 @@ Perguntas (docs/extras/E-plano.md):
   Q1  existe uma regra curta que separa quem viola?
   Q3  a regra aprendida em g <= 28 vale em g = 29..32?
   Q4  os violadores "só em n >= 3" formam poucas famílias?
-  Q5  (trabalho do orientador e do Téo) violação x maior salto kappa e profundidade q
+  Q5  (artigo de Almeida Filho e Bernardini e trabalho de Erick e Téo) violação x maior salto kappa e profundidade q
 """
 import sys
 from collections import Counter
@@ -140,7 +140,7 @@ for ns, pad, k in sorted(recorr, key=lambda x: (-x[2], x[0], x[1])):
     p(f"| {{{ns}}} | {pad} | {k} | {gs[0]}–{gs[-1]}{'' if len(gs) == gs[-1] - gs[0] + 1 else ' (com saltos)'} |")
 p("")
 
-# ---------------- Q5: maior salto e profundidade (trabalho do orientador e do Téo)
+# ---------------- Q5: maior salto e profundidade (artigo de Almeida Filho e Bernardini e trabalho de Erick e Téo)
 p("## 4. Q5: violação × profundidade q e maior salto κ\n")
 p("A **profundidade** q = ⌈c/m⌉ e o **maior salto** κ são invariantes usados por Almeida Filho e "
   "Bernardini (2022). A coluna \"violam\" é **exata**, porque todos os violadores estão nos dados. "
@@ -157,7 +157,7 @@ for kb, r in tk.iterrows():
 vv = df[df.viola == 1]
 reg = vv[3 * vv.kappa >= 2 * vv.g]
 igual = vv[3 * vv.kappa == 2 * vv.g]
-p(f"\n**Regiões do artigo do orientador e do trabalho com o Téo** (contagens exatas, g ≤ 32): "
+p(f"\n**Regiões do artigo de Almeida Filho e Bernardini e do trabalho de Erick e Téo** (contagens exatas, g ≤ 32): "
   f"{mil(len(reg))} violadores estão na região **2g ≤ 3κ** (hipótese do Teorema 5.1 de Almeida Filho e "
   f"Bernardini), o primeiro em g = {reg.g.min()}; {mil(len(igual))} estão exatamente em **3κ = 2g** "
   f"(o caso estudado pela função `ksgps`). Maior κ/g entre os violadores: {(vv.kappa / vv.g).max():.3f}.")

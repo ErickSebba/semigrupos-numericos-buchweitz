@@ -6,7 +6,7 @@ Gerados automaticamente a partir dos registros (`logs/`) por `scripts/figuras.mj
 
 ![Fração de violadores por gênero](fig1_proporcao_violadores.svg)
 
-A fração cresce de 0,04% em g = 16 para cerca de 1,4% em g = 44. Kaplan e Ye (2013) provam que ela tende a 0 quando g → ∞. Os dados mostram que essa queda ainda não começou até g = 44.
+A fração cresce de 0,04% em g = 16 para cerca de 1,4% em g = 45. Kaplan e Ye (2013) provam que ela tende a 0 quando g → ∞. Os dados mostram que essa queda ainda não começou até g = 45.
 
 ## Menor gênero com uma violação em cada n
 

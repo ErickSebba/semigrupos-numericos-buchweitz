@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Usar métodos clássicos e **interpretáveis** de aprendizado de máquina para descrever quais semigrupos violam a condição de Buchweitz. O que se procura são **regras curtas e legíveis** que possam virar conjecturas para o orientador avaliar. O objetivo não é "prever" por previsão: o programa em C já decide exatamente quem viola.
+Usar métodos clássicos e **interpretáveis** de aprendizado de máquina para descrever quais semigrupos violam a condição de Buchweitz. O que se procura são **regras curtas e legíveis** que possam virar conjecturas a estudar. O objetivo não é "prever" por previsão: o programa em C já decide exatamente quem viola.
 
 ## Perguntas
 
@@ -59,7 +59,7 @@ Todos com Python e scikit-learn, via `uv`, sem instalar nada no sistema:
 ## Riscos (para alinhar a expectativa)
 
 - **O mais provável** é redescobrir estrutura já conhecida: os violadores têm multiplicidade perto do gênero e poucas lacunas grandes. Isso já seria um resultado honesto, mas não seria novidade.
-- **Regras de máquina não são teoremas:** no máximo, sugerem o que o orientador pode tentar provar.
+- **Regras de máquina não são teoremas:** no máximo, sugerem o que pode valer a pena tentar provar.
 - **Falta de padrão:** se a árvore precisar de muitas folhas para acertar, o padrão não é simples, e isso também é registrado.
 
 ## Estimativa de tempo

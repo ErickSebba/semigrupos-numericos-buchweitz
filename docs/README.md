@@ -6,16 +6,16 @@ Todos os textos do projeto. Clique no nome para abrir.
 
 | Documento | Conteúdo |
 |---|---|
-| [resumo-para-orientador.md](resumo-para-orientador.md) | **Resumo da revisão em 2 páginas**: o que foi feito, o que foi corrigido e os resultados |
-| [resultados.md](resultados.md) | Tabela completa: todos os semigrupos de gênero 16 a 44 e quantos violam a condição |
+| [resumo.md](resumo.md) | **Resumo da revisão em 2 páginas**: o que foi feito, o que foi corrigido e os resultados |
+| [resultados.md](resultados.md) | Tabela completa: todos os semigrupos de gênero 16 a 45 e quantos violam a condição |
 | [definicoes.md](definicoes.md) | Definições (semigrupo, lacunas, gênero, nL, condição de Buchweitz) com exemplos feitos à mão |
 | [como-rodar.md](como-rodar.md) | Como testar no Windows, passo a passo, sem programar |
 
-## Resultados novos (a revisar)
+## Resultados novos (em estudo)
 
 | Documento | Conteúdo |
 |---|---|
-| [extras/](extras/README.md) | Demonstrações, verificação exata, dados ligados ao artigo do orientador e busca de padrões |
+| [extras/](extras/README.md) | Demonstrações, verificação exata, dados ligados ao artigo de Almeida Filho e Bernardini (2022) e busca de padrões |
 | [em-aberto.md](em-aberto.md) | O que ainda está em aberto, e as correções de texto do relatório e dos slides |
 
 ## Como o trabalho foi feito
