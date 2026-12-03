@@ -1,15 +1,15 @@
 # Log de execução
-comando:        scripts/rodar_gap.sh logs/testes/gap_test.log 1800 src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g /tmp/tmp.3zaZugNOvg.g
+comando:        scripts/rodar_gap.sh logs/testes/gap_test.log 1800 src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g /tmp/tmp.dgWbdIivC0.g
 executavel:     "C:/Program Files/GAP-4.16.1/runtime/opt/gap-4.16.1/gap.exe" -l /opt/gap-4.16.1 -q < entrada
-data/hora:      2026-12-02 20:16:09 -0400
+data/hora:      2026-12-02 20:41:45 -0400
 maquina:        AMD Ryzen 7 5700G with Radeon Graphics; 32 GB RAM; Microsoft Windows 11 Pro
 versao NumericalSgps 1.4.0
 limite de memoria (-o) 2g
 tempo limite:   1800s
 situacao:       terminou normalmente
 codigo saida:   0
-tempo parede:   6.33s (inclui ~3s de inicialização do GAP)
-arquivos:       src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g /tmp/tmp.3zaZugNOvg.g
+tempo parede:   6.47s (inclui ~3s de inicialização do GAP)
+arquivos:       src/gap/buchweitz.g src/gap/saltos.g src/gap/ponte_c.g /tmp/tmp.dgWbdIivC0.g
 
 ================ ENTRADA ================
 Print("#versao GAP ", GAPInfo.Version, "\n");;

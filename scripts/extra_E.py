@@ -138,7 +138,9 @@ for ns, pad, k in sorted(recorr, key=lambda x: (-x[2], x[0], x[1])):
     sub = so[so.padrao == (ns, pad)]
     gs = sorted(sub.g.unique().tolist())
     p(f"| {{{ns}}} | {pad} | {k} | {gs[0]}–{gs[-1]}{'' if len(gs) == gs[-1] - gs[0] + 1 else ' (com saltos)'} |")
-p("")
+p("> **Nota:** este agrupamento usa o par (n violados; desvios). Numa família que cresce, o conjunto de n muda de "
+  "um gênero para outro, e a mesma família aparece partida em vários padrões. O agrupamento corrigido, só pelos "
+  "desvios, dá **54 famílias** e está em [E-familias.md](E-familias.md), com cada uma testada até m = 100.\n")
 
 # ---------------- Q5: maior salto e profundidade (artigo de Almeida Filho e Bernardini e trabalho de Erick e Téo)
 p("## 4. Q5: violação × profundidade q e maior salto κ\n")
@@ -163,13 +165,15 @@ p(f"\n**Regiões do artigo de Almeida Filho e Bernardini e do trabalho de Erick 
   f"(o caso estudado pela função `ksgps`). Maior κ/g entre os violadores: {(vv.kappa / vv.g).max():.3f}.")
 qmax = int(df[df.viola == 1].q.max())
 p(f"\nAté g = 32, **nenhum violador tem profundidade maior que {qmax}** "
-  f"({mil((df[df.viola == 1].q == qmax).sum())} violadores com q = {qmax}).\n")
+  f"({mil((df[df.viola == 1].q == qmax).sum())} violadores com q = {qmax}). "
+  "Esse padrão **não continua** em gêneros maiores (seção 5).\n")
 
-# ---------------- próximo passo
-p("## 5. Próximo passo: conferência exata\n")
-p("As regras acima foram aprendidas numa amostra. Antes de qualquer afirmação, cada regra candidata, "
-  "e cada família candidata da seção 3, deve ser conferida em **todos** os semigrupos até g = 44 com o "
-  "programa em C. É a fase 2 do extra E.\n")
+# ---------------- conferência exata (fase 2)
+p("## 5. Conferência exata (fase 2)\n")
+p("As famílias da seção 3 foram conferidas exatamente, para m até 100, em [E-familias.md](E-familias.md). "
+  "O padrão da profundidade foi conferido até g = 45 pela corrida do extra F e **não continua**: "
+  "aparecem violadores com q = 6 a partir de g = 37 e com q = 7 em g = 44 "
+  "([extras, seção F](README.md)).\n")
 
 open(SAIDA, "w", encoding="utf-8").write("\n".join(out) + "\n")
 print("\n".join(out))

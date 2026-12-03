@@ -8,7 +8,7 @@
 | B | Maior salto entre lacunas (*pure κ-sparse gapsets*): Tabela 3 de Almeida Filho e Bernardini (2022) até g = 45; sequências OEIS A348619 até n = 15 e A374773 até n = 14; violadores por maior salto; teorema de Almeida Filho e Vieira conferido; Questões 6.1 e 6.2 | [B-maior-salto.md](B-maior-salto.md) | pronto (até g = 45) |
 | C | Família L_m = [1, m−1] ∪ {2m−6, 2m−5, 2m−2, 2m−1}, com conjunto de Buchweitz exatamente {3} para m ≥ 16 | [C-familia-so-n3.md](C-familia-so-n3.md) | demonstração (em estudo) |
 | D | Verificação exata para todo n ≥ 2, pelo Teorema 1 de Granville e Walker (2021) | [D-verificacao-exata.md](D-verificacao-exata.md) | argumento (em estudo); usado até g = 45 |
-| E | Busca de padrões entre os violadores | ver abaixo | em andamento |
+| E | Busca de padrões entre os violadores | ver abaixo | fases 1 e 2 feitas |
 | F | Gênero 45, de forma exata, com as tabelas por maior salto e por profundidade | [../resultados.md](../resultados.md), seção F abaixo | pronto (6 h 04 min) |
 
 ## E. Busca de padrões

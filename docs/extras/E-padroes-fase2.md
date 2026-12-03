@@ -127,6 +127,7 @@ Padrões que aparecem em **5 ou mais gêneros**, candidatos a famílias infinita
 | {3} | (-9, -7, -3, -2) | 5 | 26–30 |
 | {3} | (-8, -6, -4, -1) | 5 | 25–29 |
 | {3 4} | (-15, -5, -2, -1) | 5 | 27–31 |
+> **Nota:** este agrupamento usa o par (n violados; desvios). Numa família que cresce, o conjunto de n muda de um gênero para outro, e a mesma família aparece partida em vários padrões. O agrupamento corrigido, só pelos desvios, dá **54 famílias** e está em [E-familias.md](E-familias.md), com cada uma testada até m = 100.
 
 ## 4. Q5: violação × profundidade q e maior salto κ
 
@@ -162,9 +163,9 @@ A **profundidade** q = ⌈c/m⌉ e o **maior salto** κ são invariantes usados 
 
 **Regiões do artigo de Almeida Filho e Bernardini e do trabalho de Erick e Téo** (contagens exatas, g ≤ 32): 210 violadores estão na região **2g ≤ 3κ** (hipótese do Teorema 5.1 de Almeida Filho e Bernardini), o primeiro em g = 23; 34 estão exatamente em **3κ = 2g** (o caso estudado pela função `ksgps`). Maior κ/g entre os violadores: 0.781.
 
-Até g = 32, **nenhum violador tem profundidade maior que 5** (16 violadores com q = 5).
+Até g = 32, **nenhum violador tem profundidade maior que 5** (16 violadores com q = 5). Esse padrão **não continua** em gêneros maiores (seção 5).
 
-## 5. Próximo passo: conferência exata
+## 5. Conferência exata (fase 2)
 
-As regras acima foram aprendidas numa amostra. Antes de qualquer afirmação, cada regra candidata, e cada família candidata da seção 3, deve ser conferida em **todos** os semigrupos até g = 44 com o programa em C. É a fase 2 do extra E.
+As famílias da seção 3 foram conferidas exatamente, para m até 100, em [E-familias.md](E-familias.md). O padrão da profundidade foi conferido até g = 45 pela corrida do extra F e **não continua**: aparecem violadores com q = 6 a partir de g = 37 e com q = 7 em g = 44 ([extras, seção F](README.md)).
 

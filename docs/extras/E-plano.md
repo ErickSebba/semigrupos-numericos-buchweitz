@@ -1,6 +1,6 @@
 # Extra E: plano para buscar padrões com aprendizado de máquina clássico
 
-> **Status (1/12/2026):** fase 1 feita, fase 2 em andamento. As características da partição canônica e o tipo estão em [`E-padroes-fase2.md`](E-padroes-fase2.md) e melhoram pouco: o F1 no teste sobe de 0,097 para 0,124. As famílias estão em [`E-familias.md`](E-familias.md). **Fase 1 feita**, com Q1 + Q3 + Q4 + Q5, dados até g = 32, Python em `.venv` criado pelo `uv` e só as características baratas. Resultados em [`E-padroes.md`](E-padroes.md) e log em `logs/extras/E_fase1.log`. **Fase 2:** conferir em C, até g = 44/45, as famílias candidatas e o padrão da profundidade. A tabela por profundidade sai da corrida do extra F (`experimentos/extras/rodar_F.bat`).
+> **Status (2/12/2026):** fases 1 e 2 concluídas. As características da partição canônica e o tipo estão em [`E-padroes-fase2.md`](E-padroes-fase2.md) e melhoram pouco: o F1 no teste sobe de 0,097 para 0,124. As famílias estão em [`E-familias.md`](E-familias.md). **Fase 1 feita**, com Q1 + Q3 + Q4 + Q5, dados até g = 32, Python em `.venv` criado pelo `uv` e só as características baratas. Resultados em [`E-padroes.md`](E-padroes.md) e log em `logs/extras/E_fase1.log`. **Fase 2:** conferir em C, até g = 44/45, as famílias candidatas e o padrão da profundidade. A tabela por profundidade sai da corrida do extra F (`experimentos/extras/rodar_F.bat`).
 
 ## Objetivo
 
@@ -83,7 +83,11 @@ Todos com Python e scikit-learn, via `uv`, sem instalar nada no sistema:
 
 A sugestão é rodar a **exata até g = 46** numa noite, ou **n ≤ 10 até g = 48** se o objetivo for só a contagem.
 
-## Decisões para discutir
+## Decisões tomadas (dez/2026)
+
+Perguntas: Q1 + Q3 + Q4, mais uma Q5 sobre o maior salto e a profundidade. Dados até g = 32. Python em `.venv`, criado com `uv`. Características acrescentadas aos poucos (fase 2: partição canônica e tipo). Extra F: verificação exata até g = 45, concluída.
+
+### Decisões que estavam em aberto no plano original
 
 1. **Perguntas:** quais das Q1–Q4 fazer? A sugestão é Q1 + Q3 (regra simples que generaliza) e Q4 (famílias).
 2. **Gêneros:** até onde gerar os dados? A sugestão é g ≤ 32, cerca de 270 mil violadores e o mesmo número de não violadores.
